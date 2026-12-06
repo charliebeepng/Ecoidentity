@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Kit eco brand studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm field station. Quiet, confident and plain-spoken for beginners.
+   IDEA: a surveyor's map laid over a hillside, with thin grid lines over a landscape (from the Homestead reference).
+   PICTURE: a generated hillside drawn in the user's own palette, so the brand colours become the scene.
+   COLOUR and TYPE: the palette leads. UI chrome is white hairlines on a dark veil, with a black CTA. Hanken Grotesk.
+   LAYOUT: top rule, vertical date, headline bottom-left, step grid top-right, drawer for each step. */
+:root{color-scheme:dark;--ink:#f4f2ec;--dim:rgba(244,242,236,.7);--line:rgba(244,242,236,.42);--hair:rgba(244,242,236,.18);--glass:rgba(17,20,15,.9);--c0:#ece6d6;--c1:#4f6233;--c2:#22301f;--c3:#a87452;--c4:#c99a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#151a12;color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.stage{position:relative;min-height:100svh;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;isolation:isolate}
+#scene,#photo,.shade,.bgp{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#photo,.bgp{object-fit:cover}.htc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.6s ease}.htc.on{opacity:1}body[data-bg=duotone] .shade,body[data-bg=tint] .shade{background-color:rgba(8,10,6,.18)}.bgp{opacity:0;transition:opacity 3s ease}.bgp.on{opacity:1}
+.shade{background:linear-gradient(90deg,rgba(8,10,6,.62),rgba(8,10,6,.28) 55%,rgba(8,10,6,.2)),linear-gradient(0deg,rgba(8,10,6,.5),transparent 45%)}
+.top{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line);min-height:62px}
+.top>:last-child{justify-self:end}
+.top button{background:none;border:0;padding:10px 0}
+.date{grid-column:1;grid-row:2/4;writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;align-self:end;padding:0 0 32px;font-size:12px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.hero{grid-column:2;grid-row:2;align-self:end;padding:40px 28px 28px 8px}
+.hero h1{margin:0;line-height:1}
+.hero h1 svg{height:clamp(66px,10vw,138px);width:auto;max-width:100%;display:block;overflow:visible}
+.hero .fallback{font-size:clamp(44px,7vw,84px);font-weight:400;letter-spacing:-.02em}
+.hero p{margin:14px 0 0;color:var(--dim);max-width:36ch;font-size:17px}
+.hero .words{margin-top:6px;font-size:14px;letter-spacing:.04em}
+.names{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--dim)}
+.names button{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
+.names button[aria-pressed=true]{background:var(--ink);color:#111}
+.cells{grid-column:3;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(150px,27svh));align-self:start}
+.cell{position:relative;background:transparent;border:0;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 12px;display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;transition:background .25s}
+.cell:hover{background:rgba(244,242,236,.08)}
+.cell .pv{align-self:center;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--dim);font-size:14px}
+.cell .n{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--dim)}
+.c1{grid-area:1/1}.c2{grid-area:1/2}.c3{grid-area:1/3}.c4{grid-area:2/2}.c5{grid-area:2/3}
+.dot{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.cell svg.mi{width:34px;height:34px}
+.gen{grid-column:2/-1;grid-row:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(180px,.8fr);border-top:1px solid var(--line);border-left:1px solid var(--line);background:rgba(10,12,8,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0}
+.q{padding:14px 16px 12px;border-right:1px solid var(--line);display:grid;gap:6px}
+.q .lab{color:var(--dim)}
+.qrow{display:flex;gap:10px;align-items:center}
+.qrow input[type=text]{flex:1;min-height:48px;background:none;border:0;border-bottom:1px solid var(--hair);font-size:16px;padding:6px 0;color:var(--ink)}
+.qrow input[type=text]::placeholder{color:rgba(244,242,236,.42)}
+.qrow input[type=text]:focus{outline:none;border-bottom-color:var(--ink)}
+.ph{position:relative;flex:none;width:52px;height:52px;border:1px dashed var(--line);display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:22px;color:var(--dim)}
+.ph input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ph.has{border-style:solid}
+.rm{flex:none;width:32px;height:44px;background:none;border:0;color:var(--dim);font-size:18px}
+.grow{background:#0b0c0a;color:#fff;border:0;min-height:96px;padding:16px 24px;display:grid;place-items:center;gap:2px;text-align:center}
+.grow:hover{background:#000}.grow small{font-size:13px;color:rgba(255,255,255,.6);text-transform:none;letter-spacing:0}
+.grow.busy{background:#2a2c26}
+.gstat{grid-column:1/-1;margin:0;padding:10px 16px;border-top:1px solid var(--hair);font-size:14px;color:var(--dim);min-height:42px}
+.gstat:empty{display:none}
+@media(max-width:820px){
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
+ .top{padding:12px 16px}.top>:nth-child(2){display:none}.top{grid-template-columns:1fr auto}
+ .date{display:none}
+ .hero{grid-column:1;grid-row:2;padding:48px 16px 24px;min-height:32svh;display:flex;flex-direction:column;justify-content:flex-end}
+ .gen{grid-column:1;grid-row:3;grid-template-columns:minmax(0,1fr);border-left:0}
+ .q{border-right:0;border-bottom:1px solid var(--hair)}
+ .grow{min-height:64px}
+ .cells{grid-column:1;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:120px;border-top:1px solid var(--line)}
+ .c1,.c2,.c3,.c4,.c5{grid-area:auto}
+ .cell:nth-child(odd){border-left:0}
+ .c5{grid-column:1/-1;border-left:0}
+}
+@keyframes pulse{50%{opacity:.45}}.busy b{animation:pulse 1.4s infinite}
+</style>
+<div class="stage" id="stage">
+ <svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <img class="bgp on" id="bg0" src="bg-1.jpg" alt=""><img class="bgp" id="bg1" src="bg-2.jpg" alt="">
+ <img id="photo" alt="" hidden>
+ <canvas class="htc" id="ht0" aria-hidden="true"></canvas><canvas class="htc" id="ht1" aria-hidden="true"></canvas>
+ <div class="shade"></div>
+ <header class="top"><span id="topName">Mossgrove</span><span class="lab">Field kit</span><button id="topProj">Project</button></header>
+ <div class="date" id="date"></div>
+ <section class="hero">
+  <h1 id="heroT"><span class="fallback">Mossgrove</span></h1>
+  <p id="heroTag">Slow goods from the forest floor</p>
+  <p class="words lab" id="heroWords"></p>
+  <div class="names" id="names"></div>
+ </section>
+ <nav class="cells" aria-label="Brand kit steps">
+  <button class="cell c1" data-go="mood"><span class="lab">Mood</span><span class="pv" id="pvMood"></span><span class="n">1</span></button>
+  <button class="cell c2" data-go="palette"><span class="lab">Palette</span><span class="pv" id="pvPal"></span><span class="n">2</span></button>
+  <button class="cell c3" data-go="icons"><span class="lab">Icons</span><span class="pv" id="pvIc"></span><span class="n">3</span></button>
+  <button class="cell c4" data-go="hand"><span class="lab">Handwriting</span><span class="pv" id="pvHand"></span><span class="n">4</span></button>
+  <button class="cell c5" data-go="kit"><span class="lab">Kit &amp; export</span><span class="pv" id="pvKit"></span><span class="n">5</span></button>
+ </nav>
+ <form class="gen" id="gen" autocomplete="off">
+  <div class="q"><label class="lab" for="q-about">What you're about</label><div class="qrow"><input type="text" id="q-about" placeholder="slow living, wild swimming" maxlength="80"><label class="ph" id="ph-about"><input type="file" accept="image/*" data-k="about" aria-label="Add a picture of what you're about"><span>+</span></label><button type="button" class="rm" data-rm="about" aria-label="Remove picture" hidden>×</button></div></div>
+  <div class="q"><label class="lab" for="q-make">What you make</label><div class="qrow"><input type="text" id="q-make" placeholder="candles, ceramics, bread" maxlength="80"><label class="ph" id="ph-make"><input type="file" accept="image/*" data-k="make" aria-label="Add a picture of what you make"><span>+</span></label><button type="button" class="rm" data-rm="make" aria-label="Remove picture" hidden>×</button></div></div>
+  <div class="q"><label class="lab" for="q-where">Where you do it</label><div class="qrow"><input type="text" id="q-where" placeholder="Cornish coast, a market stall" maxlength="80"><label class="ph" id="ph-where"><input type="file" accept="image/*" data-k="where" aria-label="Add a picture of where you do it"><span>+</span></label><button type="button" class="rm" data-rm="where" aria-label="Remove picture" hidden>×</button></div></div>
+  <button class="grow lab" id="grow" type="submit"><b>Grow my kit</b><small>from your words and pictures</small></button>
+  <p class="gstat" id="gstat" role="status"></p>
+ </form>
+</div>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-left:1px solid var(--line);z-index:10;display:grid;grid-template-rows:auto 1fr auto;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+body.open .drawer{transform:none}body.open .scrim{opacity:1;pointer-events:auto}body.open{overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:28px;font-weight:400;line-height:1.1}
+.x{width:44px;height:44px;border:1px solid var(--line);background:none;font-size:20px;line-height:1}
+.db{overflow-y:auto;overscroll-behavior:contain}
+.df{display:flex;justify-content:space-between;gap:12px;padding:12px 24px;border-top:1px solid var(--line)}
+.panel{display:none}.panel.on{display:block}
+.sec{padding:20px 24px;border-bottom:1px solid var(--hair)}
+.sec h3{margin:0 0 4px;font-size:17px;font-weight:500}
+.hint{color:var(--dim);font-size:14px;margin:0 0 14px;max-width:60ch}
+.btn{min-height:44px;padding:10px 18px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:rgba(244,242,236,.08)}
+.btn.pri{background:var(--ink);color:#111;border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field input[type=text],.field select{min-height:44px;padding:10px 12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:16px;width:100%}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);width:fit-content;max-width:100%}
+.seg button{min-height:44px;padding:8px 14px;background:none;border:0;border-right:1px solid var(--hair)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#111}
+.rng{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.rng input{width:100%;accent-color:var(--ink);height:32px}
+.rng output{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b0c0a;color:#fff;padding:12px 18px;border:1px solid var(--line);z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+@media(max-width:600px){.dh,.sec,.df{padding-left:16px;padding-right:16px}.dh h2{font-size:24px}}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Brand kit editor" aria-hidden="true">
+ <div class="dh"><div><div class="lab" id="dStep">Step 1 of 5</div><h2 id="dTitle">Mood</h2></div><button class="x" id="dClose" aria-label="Close">×</button></div>
+ <div class="db" id="dBody">
+
+ <style>
+ .moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+ .mood{border:1px solid var(--hair);background:rgba(255,255,255,.03);padding:12px;text-align:left;display:grid;gap:8px;min-height:44px}
+ .mood[aria-pressed=true]{border-color:var(--ink);background:rgba(255,255,255,.1)}
+ .mood .sw{display:flex;height:26px}.mood .sw i{flex:1}
+ .mood small{color:var(--dim);font-size:13px;line-height:1.35}
+ .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+ </style>
+ <div class="panel" id="p-mood">
+  <div class="sec"><h3>Name your brand</h3><p class="hint">These words appear on your brand sheet and in your handwriting preview. You can change them at any time.</p>
+   <label class="field"><span class="lab">Brand name</span><input type="text" id="inName" maxlength="40" autocomplete="off"></label>
+   <label class="field"><span class="lab">Tagline</span><input type="text" id="inTag" maxlength="80" autocomplete="off"></label></div>
+  <div class="sec"><h3>Pick a mood</h3><p class="hint">Each mood is a family of grounded, earthy colours. Pick the one that feels closest; you'll fine-tune it in the next step.</p><div class="moods" id="moods"></div></div>
+  <div class="sec"><h3>Colours from your pictures</h3><p class="hint" id="moodSrc">Add up to three pictures in the bar on the main screen (what you're about, what you make, where you do it) and press Grow my kit. The key colours are pulled straight from them.</p></div>
+ </div>
+
+ <style>
+ .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .swc{display:grid;gap:6px}
+ .swb{position:relative;aspect-ratio:3/4;border:1px solid var(--hair);display:block;cursor:pointer}
+ .swb input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+ .swc b{font-weight:500}.swc small{color:var(--dim);font-size:13px}
+ .swc code{font-size:13px;font-family:ui-monospace,Menlo,monospace}
+ .lock{min-height:44px;border:1px solid var(--hair);background:none;font-size:13px}
+ .lock[aria-pressed=true]{background:var(--ink);color:#111}
+ .checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ .checks li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:15px}
+ .checks .ex{width:28px;height:28px;display:grid;place-items:center;font-size:13px;font-weight:600}
+ .checks .r{font-variant-numeric:tabular-nums;color:var(--dim)}
+ .tag{font-size:12px;padding:2px 8px;border:1px solid var(--line)}.tag.ok{background:var(--ink);color:#111}
+ pre.code{background:rgba(0,0,0,.35);border:1px solid var(--hair);padding:12px;font-size:13px;margin:10px 0 0;overflow-x:auto}
+ .ratio{display:flex;height:34px;border:1px solid var(--hair)}
+ @media(max-width:560px){.swatches{grid-template-columns:minmax(0,1fr)}.swc{grid-template-columns:72px minmax(0,1fr) auto;align-items:center}.swb{aspect-ratio:1}.swc .meta{display:grid}}
+ </style>
+ <div class="panel" id="p-palette">
+  <div class="sec"><h3>Your five colours</h3><p class="hint">Tap a colour to change it. Lock any you love, then press New palette to reshuffle the rest.</p>
+   <div class="swatches" id="swatches"></div>
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="palNew">New palette</button><button class="btn" id="palUndo">Undo</button></div></div>
+  <div class="sec"><h3>Background</h3><p class="hint">Show the background photo in your palette. Duotone maps its shadows and highlights to two of your colours; Tint washes it in all of them.</p>
+   <div class="seg" id="bgMode"><button data-v="duotone">Duotone</button><button data-v="tint">Tint</button><button data-v="photo">Photo</button></div>
+   <div id="duoRow" style="margin-top:14px"><div class="field"><span class="lab">Shadows</span><div class="chips" id="duoSh"></div></div><div class="field"><span class="lab">Highlights</span><div class="chips" id="duoHi"></div></div><button class="btn" id="duoSwap" type="button">Swap shadows and highlights</button></div></div>
+  <div class="sec"><h3>How to use them</h3><p class="hint">A simple rule of thumb: about 60% Paper or Deep for backgrounds, 30% Primary, 10% Support and Accent for highlights.</p><div class="ratio" id="ratio"></div></div>
+  <div class="sec"><h3>Readability check</h3><p class="hint">Text needs a contrast of at least 4.5:1 to pass AA for body copy, or 3:1 for big headings.</p><ul class="checks" id="checks"></ul></div>
+  <div class="sec"><h3>For your website</h3><div class="row"><button class="btn" id="cpCss">Copy CSS</button><button class="btn" id="cpHex">Copy hex codes</button></div><pre class="code" id="cssOut"></pre></div>
+ </div>
+
+ <style>
+ .icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+ .icb{aspect-ratio:1;border:1px solid var(--hair);background:rgba(255,255,255,.03);padding:8px;display:grid;place-items:center}
+ .icb svg{width:100%;height:100%}
+ .icb[aria-pressed=true]{border-color:var(--ink);background:rgba(255,255,255,.12)}
+ .chips{display:flex;gap:8px;flex-wrap:wrap}
+ .chip{width:44px;height:44px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--hair)}
+ .chip[aria-pressed=true]{border-color:var(--ink)}
+ .detail{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+ .detail .big{aspect-ratio:1;border:1px solid var(--hair);padding:10px}
+ .apps{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+ .apps figure{margin:0;display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--dim)}
+ .apps svg{display:block;border-radius:22%}
+ .padwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}
+ canvas.pad{width:100%;aspect-ratio:1;background:rgba(255,255,255,.04);border:1px solid var(--line);touch-action:none;display:block;cursor:crosshair}
+ @media(max-width:560px){.padwrap,.detail{grid-template-columns:minmax(0,1fr)}.detail .big{width:120px}}
+ </style>
+ <div class="panel" id="p-icons">
+  <div class="sec"><h3>Style your icon set</h3><p class="hint">Every icon is drawn with a slightly unsteady hand. Turn the wobble up for a rougher, inkier feel, or down for clean lines.</p>
+   <div class="rng"><span>Line weight</span><input type="range" id="icW" min="2" max="10" step=".5"><output id="icWo"></output></div>
+   <div class="rng"><span>Hand wobble</span><input type="range" id="icWob" min="0" max="2" step=".1"><output id="icWobo"></output></div>
+   <div class="field" style="margin-top:10px"><span class="lab">Fill</span><div class="seg" id="icFill"><button data-v="line">Line</button><button data-v="solid">Solid shapes</button></div></div>
+   <div class="field"><span class="lab">Badge</span><div class="seg" id="icBadge"><button data-v="none">None</button><button data-v="circle">Circle</button><button data-v="stone">Pebble</button><button data-v="arch">Arch</button><button data-v="square">Tile</button></div></div>
+   <div class="field"><span class="lab">Icon colour</span><div class="chips" id="icFg"></div></div>
+   <div class="field"><span class="lab">Badge and app background</span><div class="chips" id="icBg"></div></div>
+   <div class="row"><button class="btn" id="icShuffle">Redraw by hand</button><button class="btn" id="icSwap">Swap colours</button></div></div>
+  <div class="sec"><h3>Your icons</h3><p class="hint">Tap an icon to download it on its own, or as an app icon.</p><div class="icgrid" id="icGrid"></div></div>
+  <div class="sec"><div class="detail"><div class="big" id="icBig"></div><div><h3 id="icName">Sun</h3>
+    <div class="row" style="margin-top:8px"><button class="btn" id="dlSvg">SVG</button><button class="btn" id="dlPng">PNG 512</button><button class="btn" id="dlApp">App icon 1024</button><button class="btn" id="icDel" hidden>Remove</button></div></div></div>
+   <div class="apps" id="apps"></div></div>
+  <div class="sec"><h3>Draw your own icon</h3><p class="hint">Sketch a mark with your finger or mouse. It joins the set and takes the same colours and badge.</p>
+   <div class="padwrap"><canvas class="pad" id="icPad"></canvas><div><div class="pen" data-pen="i"><span class="lab">Pen size</span><div class="seg"><button type="button" data-ps=".5">Fine</button><button type="button" data-ps="1">Regular</button><button type="button" data-ps="1.8">Bold</button></div><div class="pr"><input type="range" min=".3" max="2.5" step=".1" aria-label="Pen size"><span class="pdot"></span><output></output></div></div><div class="row" style="align-content:start"><button class="btn" id="icpUndo">Undo</button><button class="btn" id="icpClear">Clear</button><button class="btn pri" id="icpAdd">Add to set</button></div></div></div></div>
+  <div class="sec"><button class="btn pri" id="dlIcons">Download all icons (.zip)</button></div>
+ </div>
+
+ <style>
+ .strip{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+ .gl{flex:none;width:44px;height:48px;border:1px solid var(--hair);background:none;font-size:17px;position:relative;scroll-snap-align:center}
+ .gl.mine::after,.gl.starter::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ink)}
+ .gl.starter::after{background:none;border:1px solid var(--ink)}
+ .gl[aria-current=true]{background:var(--ink);color:#111}.gl[aria-current=true]::after{background:#111;border-color:#111}
+ .legend{display:flex;gap:16px;font-size:13px;color:var(--dim);margin-top:6px;flex-wrap:wrap}
+ .hpad{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:start}
+ canvas.fpad{width:100%;aspect-ratio:10/11;background:rgba(255,255,255,.04);border:1px solid var(--line);touch-action:none;display:block;cursor:crosshair}
+ .cur{font-size:52px;line-height:1;font-weight:300}
+ .prev{background:var(--c0);color:var(--c2);padding:18px;border:1px solid var(--hair);margin-top:12px;min-height:110px;display:grid;align-items:center;overflow-x:auto}
+ .prev svg{height:84px;width:auto;display:block}
+ .pen{display:grid;gap:8px;margin:14px 0}.pen .seg button{min-width:76px}.pr{display:grid;grid-template-columns:minmax(0,1fr) 44px 3em;gap:10px;align-items:center}.pr input{width:100%;accent-color:var(--ink);height:32px}.pdot{justify-self:center;border-radius:50%;background:var(--ink)}.pr output{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+ .chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--ink)}
+ @media(max-width:600px){.hpad{grid-template-columns:minmax(0,1fr)}canvas.fpad{max-width:min(100%,46svh)}}
+ </style>
+ <div class="panel" id="p-hand">
+  <div class="sec"><h3>Make a font from your handwriting</h3><p class="hint">Draw each letter between the lines. We've loaded a starter hand so you can see how it works; redraw any letter to make it yours. Lower-case letters you haven't drawn use your capitals.</p>
+   <div class="field"><span class="lab">Letters to draw</span><div class="seg" id="setSeg"><button data-v="caps">Capitals</button><button data-v="plus">Capitals, numbers, marks</button><button data-v="full">Everything</button></div></div>
+   <div class="strip" id="strip"></div>
+   <div class="legend"><span>● drawn by you</span><span>○ starter hand</span><span id="prog"></span></div></div>
+  <div class="sec"><div class="hpad"><canvas class="fpad" id="fPad"></canvas>
+    <div><div class="cur" id="curCh">A</div><p class="hint" style="margin-top:6px">Sit the letter on the solid baseline. Capitals reach the top line; the dashed line marks lower-case height.</p>
+     <div class="row"><button class="btn" id="gPrev" aria-label="Previous letter">‹ Prev</button><button class="btn" id="gUndo">Undo</button><button class="btn" id="gClear">Clear</button><button class="btn pri" id="gNext">Next ›</button></div>
+     <div class="pen" data-pen="f"><span class="lab">Pen size</span><div class="seg"><button type="button" data-ps=".5">Fine</button><button type="button" data-ps="1">Regular</button><button type="button" data-ps="1.8">Bold</button></div><div class="pr"><input type="range" min=".3" max="2.5" step=".1" aria-label="Pen size"><span class="pdot"></span><output></output></div></div><label class="chk"><input type="checkbox" id="gGhost">Show a guide letter</label>
+     <div class="rng"><span>Overall weight</span><input type="range" id="fW" min="30" max="140" step="2"><output id="fWo"></output></div>
+     <div class="rng"><span>Smoothing</span><input type="range" id="fSm" min="0" max="3" step="1"><output id="fSmo"></output></div></div></div></div>
+  <div class="sec"><h3>Try it out</h3><label class="field"><span class="sr">Preview text</span><input type="text" id="fText" maxlength="60"></label><div class="prev" id="fPrev"></div>
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="dlFont">Download font (.otf)</button><span class="hint" style="margin:0">Installs on Mac, Windows, iPad and in Canva or Figma.</span></div></div>
+ </div>
+
+ <style>
+ .sheet{border:1px solid var(--hair);background:#000}
+ .sheet svg{display:block;width:100%;height:auto}
+ .list{margin:0;padding-left:18px;color:var(--dim);font-size:15px}
+ .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+ .grid2 .btn{justify-content:center}
+ </style>
+ <style>
+ .posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .posters figure{margin:0;display:grid;gap:8px}
+ .posters canvas{width:100%;aspect-ratio:3/4;display:block;background:#000;border:1px solid var(--hair)}
+ .posters figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+ .posters .btn{min-height:40px;padding:6px 12px}
+ </style>
+ <div class="panel" id="p-kit">
+  <div class="sec"><h3>Stylised posters</h3><p class="hint">Your pictures, treated in your palette and stamped with your mark and handwriting. With no pictures added, we use your hillside.</p><div class="posters" id="posters"></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="posterShuffle">Shuffle the layouts</button></div></div>
+  <div class="sec"><h3>Your brand sheet</h3><p class="hint">One page that sums up the identity, ready to share with a printer, a designer or a friend.</p><div class="sheet" id="sheet"></div></div>
+  <div class="sec"><h3>Download</h3><div class="grid2"><button class="btn pri" id="dlAll">Full brand kit (.zip)</button><button class="btn" id="dlSheetPng">Brand sheet (.png)</button><button class="btn" id="dlSheetSvg">Brand sheet (.svg)</button><button class="btn" id="dlFont2">Font (.otf)</button><button class="btn" id="dlPal">Palette (.svg)</button><button class="btn" id="dlPalJson">Palette (.json)</button></div>
+   <p class="hint" style="margin-top:14px">The full kit contains:</p>
+   <ul class="list"><li>Palette as SVG, CSS and JSON</li><li>Every icon as SVG and 512 px PNG, plus 1024 px app icons</li><li>Your handwriting font (.otf) and a specimen</li><li>Four stylised posters at 1200 × 1600 px</li><li>The brand sheet, a short how-to guide and your project file</li></ul></div>
+ </div>
+
+ <div class="panel" id="p-project">
+  <div class="sec"><h3>Your project</h3><p class="hint">Your work saves automatically in this browser. To move it to another device or keep a backup, download the project file and load it later.</p>
+   <div class="row"><button class="btn pri" id="saveProj">Download project (.json)</button><label class="btn file">Load project<input type="file" id="loadProj" accept=".json,application/json"></label></div></div>
+  <div class="sec"><h3>Start over</h3><p class="hint">This clears your palette, icons and handwriting from this browser.</p><button class="btn" id="reset">Start over</button></div>
+ </div>
+ </div>
+ <div class="df"><button class="btn" id="dBack">Back</button><button class="btn pri" id="dNext">Next</button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" async onerror="this.remove();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js';document.body.appendChild(s)"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" async onerror="this.remove();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';document.body.appendChild(s)"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- colour ---------- */
+const hsl2hex=(h,s,l)=>{h=((h%360)+360)%360;s=clamp(s,0,100)/100;l=clamp(l,0,100)/100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hex=c=>'#'+c.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
+const rgb2hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]};
+const mix=(a,b,t)=>{const x=hex2rgb(a),y=hex2rgb(b);return rgb2hex(x.map((v,i)=>v+(y[i]-v)*t))};
+const lum=h=>{const c=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onCol=h=>lum(h)>.32?'#14170f':'#f6f3ea';
+const NAMES=[['Chalk','#f4f1ea'],['Bone','#e9e2d0'],['Sand','#d8c8a4'],['Mist','#c9cfc6'],['Sage','#9aa58a'],['Lichen','#b5b974'],['Reed','#a89a6a'],['Fern','#6f8a4a'],['Moss','#4f6233'],['Kelp','#3d4a2a'],['Pine','#25392b'],['Peat','#2a241d'],['Loam','#6b5440'],['Bark','#4a3a2c'],['Clay','#b0714f'],['Rust','#9a4a2a'],['Ember','#c5603a'],['Ochre','#c99a3b'],['Pollen','#e0bf4a'],['Stone','#8d8a80'],['Slate','#4f5a60'],['Flint','#2f3335'],['Tide','#3f6f6e'],['Heather','#8a6a80'],['Sloe','#3b2f3f'],['Berry','#7a3448'],['Sky','#9fb7c2']];
+const cname=h=>{const c=hex2rgb(h);let b=NAMES[0],bd=1e9;for(const n of NAMES){const d=hex2rgb(n[1]);const dd=(c[0]-d[0])**2*2+(c[1]-d[1])**2*4+(c[2]-d[2])**2*3;if(dd<bd){bd=dd;b=n}}return b[0]};
+const ROLES=[['Paper','Light backgrounds'],['Primary','Your main colour'],['Deep','Text and dark grounds'],['Support','Secondary shapes'],['Accent','Small highlights']];
+// [h0,h1,s0,s1,l0,l1] per role
+const MOODS={
+ moss:{l:'Moss',d:'Forest floor, fern and lichen',r:[[40,60,22,32,90,93],[80,110,24,38,30,40],[100,140,18,28,10,15],[18,32,30,42,44,54],[38,48,55,68,52,60]]},
+ stone:{l:'Stone',d:'Slate, flint and sea-washed rock',r:[[35,48,10,16,91,94],[195,215,8,16,40,50],[205,220,12,20,11,15],[28,40,12,20,58,66],[10,20,42,55,46,54]]},
+ clay:{l:'Clay',d:'Terracotta, kiln and warm earth',r:[[28,40,30,40,90,93],[14,24,38,50,42,50],[12,22,20,28,11,15],[75,95,16,24,40,50],[36,46,62,74,52,60]]},
+ lichen:{l:'Lichen',d:'Sharp yellow-green, pollen and spore',r:[[50,60,22,32,89,92],[62,76,40,52,46,56],[70,85,26,34,14,18],[25,35,20,30,36,44],[44,52,72,86,54,60]]},
+ tide:{l:'Tide',d:'Kelp, salt marsh and shallow water',r:[[50,65,14,20,92,95],[172,190,22,32,28,36],[190,205,30,40,10,14],[40,50,26,36,66,74],[6,16,48,60,54,62]]},
+ ember:{l:'Ember',d:'Autumn bracken, rust and smoke',r:[[32,42,26,36,89,92],[18,28,50,62,36,44],[15,25,16,24,9,13],[85,105,14,22,32,40],[38,46,70,80,52,58]]},
+ heath:{l:'Heath',d:'Heather, sloe and moorland dusk',r:[[30,45,16,24,91,94],[310,335,14,22,38,46],[270,290,14,22,11,15],[90,110,14,22,40,50],[40,50,50,62,58,64]]}
+};
+const genPal=(m,r)=>MOODS[m].r.map(([h0,h1,s0,s1,l0,l1])=>hsl2hex(h0+r()*(h1-h0),s0+r()*(s1-s0),l0+r()*(l1-l0)));
+
+/* ---------- geometry ---------- */
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const isClosed=p=>p.length>3&&dist(p[0],p[p.length-1])<.6;
+function resample(p,step){if(p.length<2)return p.map(q=>q.slice());const o=[p[0].slice()];let acc=0;for(let i=1;i<p.length;i++){let x0=p[i-1][0],y0=p[i-1][1];const x1=p[i][0],y1=p[i][1];let d=Math.hypot(x1-x0,y1-y0);while(acc+d>=step&&d>0){const t=(step-acc)/d;x0+=(x1-x0)*t;y0+=(y1-y0)*t;o.push([x0,y0]);d=Math.hypot(x1-x0,y1-y0);acc=0}acc+=d}const L=p[p.length-1],l=o[o.length-1];if(o.length>1&&dist(L,l)<step*.3)o[o.length-1]=L.slice();else o.push(L.slice());return o}
+function wobble(p,amt,r,step){if(p.length<2||!amt)return p.map(q=>q.slice());const cl=isClosed(p),q=resample(p,step);const f1=.12+r()*.18,f2=.45+r()*.4,p1=r()*6.3,p2=r()*6.3;const o=q.map((pt,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)];let nx=-(b[1]-a[1]),ny=b[0]-a[0];const nl=Math.hypot(nx,ny)||1;const d=amt*(Math.sin(i*f1+p1)+.5*Math.sin(i*f2+p2));return[pt[0]+nx/nl*d,pt[1]+ny/nl*d]});if(cl)o[o.length-1]=o[0].slice();return o}
+function chaikin(p,n){for(let k=0;k<n;k++){if(p.length<3)return p;const o=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(p[p.length-1]);p=o}return p}
+const f1=n=>Math.round(n*10)/10;
+function pathD(p){if(!p.length)return'';if(p.length===1)return`M${f1(p[0][0])} ${f1(p[0][1])}l.01 0`;let d=`M${f1(p[0][0])} ${f1(p[0][1])}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=`C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)} ${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}return d}
+const R=Math.PI/180;
+const arc=(cx,cy,rx,ry,a0,a1)=>{const n=Math.max(6,Math.ceil(Math.abs(a1-a0)/8)),o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*R;o.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return o};
+const circ=(cx,cy,r)=>arc(cx,cy,r,r,0,360);
+const ell=(cx,cy,rx,ry,rot=0)=>arc(0,0,rx,ry,0,360).map(([x,y])=>[cx+x*Math.cos(rot*R)-y*Math.sin(rot*R),cy+x*Math.sin(rot*R)+y*Math.cos(rot*R)]);
+const L=(...a)=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+const lens=(x1,y1,x2,y2,w)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l,o=[];for(let i=0;i<=12;i++){const t=i/12,b=Math.sin(Math.PI*t)*w;o.push([x1+dx*t+nx*b,y1+dy*t+ny*b])}for(let i=11;i>=0;i--){const t=i/12,b=Math.sin(Math.PI*t)*w;o.push([x1+dx*t-nx*b,y1+dy*t-ny*b])}return o};
+const head=(cx,cy,r,a)=>{a*=R;const p=[cx+r*Math.cos(a),cy+r*Math.sin(a)],t=[-Math.sin(a),Math.cos(a)],n=[Math.cos(a),Math.sin(a)];return[[p[0]-8*t[0]+6*n[0],p[1]-8*t[1]+6*n[1]],p,[p[0]-8*t[0]-6*n[0],p[1]-8*t[1]-6*n[1]]]};
+
+/* ---------- icon library (0..100, y down) ---------- */
+const LIB=[
+ ['Sun',()=>{const s=[circ(50,50,14)];for(let i=0;i<10;i++){const a=i*36*R,o=i%2?33:38;s.push([[50+23*Math.cos(a),50+23*Math.sin(a)],[50+o*Math.cos(a),50+o*Math.sin(a)]])}return s}],
+ ['Spiral',()=>{const o=[];for(let t=0;t<=1.0001;t+=.01){const a=t*Math.PI*2*3.1,r=2+t*36;o.push([50+r*Math.cos(a),50+r*Math.sin(a)])}return[o]}],
+ ['Leaf',()=>[lens(50,10,50,86,24),L(50,16,50,94),L(50,38,34,28),L(50,52,66,42),L(50,66,36,56)]],
+ ['Sprig',()=>{const s=[L(50,94,48,60,52,30,50,8)];[[30,1],[44,-1],[58,1],[72,-1]].forEach(([y,d])=>s.push(ell(50+d*13,y,11,5,d*-30)));return s}],
+ ['Fern',()=>{const s=[L(50,94,50,8)];for(let y=16;y<=80;y+=13)s.push(L(28,y+12,50,y,72,y+12));return s}],
+ ['Ripple',()=>[circ(50,50,7),circ(50,50,21),circ(50,50,36)]],
+ ['Cairn',()=>[ell(50,82,32,10),ell(50,63,24,9),ell(48,46,16,8),ell(51,32,9,6)]],
+ ['Peaks',()=>[L(6,80,34,36,48,58,64,22,94,80),L(6,80,94,80),circ(26,22,7)]],
+ ['Waves',()=>[34,50,66].map((y,k)=>{const o=[];for(let x=10;x<=90;x+=4)o.push([x,y+6*Math.sin(x*.13+k)]);return o})],
+ ['Drop',()=>[[[50,10],...arc(50,62,24,24,-45,225),[50,10]],arc(50,62,14,14,110,190)]],
+ ['Moon',()=>[[...arc(50,50,34,34,300,60),...arc(66,50,30,30,88,272)].concat([[50+34*Math.cos(300*R),50+34*Math.sin(300*R)]])]],
+ ['Sprout',()=>[L(14,80,86,80),L(50,80,50,42),lens(50,52,22,36,7),lens(50,44,80,26,8)]],
+ ['Eye',()=>{const up=[],lo=[];for(let i=0;i<=20;i++){const t=i/20;up.push([10+80*t,50-22*Math.sin(Math.PI*t)]);lo.push([90-80*t,50+22*Math.sin(Math.PI*t)])}return[[...up,...lo.slice(1)],circ(50,50,11),[[50,50]],L(30,33,25,22),L(50,28,50,16),L(70,33,75,22)]}],
+ ['Arches',()=>[36,26,16].map(k=>arc(50,80,k,k,180,360)).concat([L(8,80,92,80)])],
+ ['Star',()=>{const o=[];for(let i=0;i<=8;i++){const a=(i*45-90)*R,r=i%2?10:40;o.push([50+r*Math.cos(a),50+r*Math.sin(a)])}return[o]}],
+ ['Rings',()=>[ell(48,52,7,9),ell(47,53,16,19),ell(46,52,26,29),ell(47,51,37,40)]],
+ ['Flower',()=>{const s=[];for(let i=0;i<5;i++){const a=(i*72-90)*R;s.push(lens(50+9*Math.cos(a),50+9*Math.sin(a),50+38*Math.cos(a),50+38*Math.sin(a),10))}s.push(circ(50,50,6));return s}],
+ ['Mushroom',()=>[[...arc(50,48,34,30,180,360),[16,48]],L(40,48,38,88,62,88,60,48),[[36,36]],[[54,28]],[[66,38]]]],
+ ['Birds',()=>[L(10,46,24,36,36,46),L(36,46,48,36,60,46),L(52,68,64,58,76,68),L(76,68,86,60,94,66)]],
+ ['Cycle',()=>[arc(50,50,30,30,200,330),head(50,50,30,330),arc(50,50,30,30,20,150),head(50,50,30,150)]],
+ ['Pebble',()=>[ell(50,56,36,26,-8),[[40,52]],[[56,46]],[[62,62]],[[44,64]]]],
+ ['Tree',()=>[L(50,92,50,44),L(50,66,34,52),L(50,58,66,44),ell(50,34,28,24)]]
+].map(([n,f])=>({n,s:f()}));
+const TAGS={Sun:'sun summer light warm solar morning energy yoga bright',Spiral:'spiral growth journey yoga calm wellness mind ancient',Leaf:'leaf plant botanical green vegan herb tea organic natural skincare',Sprig:'herb sprig garden botanical tea flower rosemary apothecary',Fern:'fern forest woodland wild tree moss',Ripple:'water ripple pond lake calm meditation swim river',Cairn:'stone cairn hike mountain balance calm path rock',Peaks:'mountain hill peak hike climb outdoor travel adventure',Waves:'sea ocean coast surf swim wave beach water salt',Drop:'water drop oil skincare rain soap bath',Moon:'moon night sleep calm dream evening',Sprout:'seed sprout grow garden soil farm sustainable plant',Eye:'eye vision see art photo design',Arches:'arch rainbow home shelter interior',Star:'star night spark craft magic',Rings:'wood tree ring timber carpentry furniture craft',Flower:'flower floral bloom meadow florist wedding',Mushroom:'mushroom fungi forage forest woodland',Birds:'bird sky coast flight freedom travel',Cycle:'recycle cycle reuse refill zero waste circular sustainable',Pebble:'pebble stone beach ceramic clay pottery',Tree:'tree forest wood park camp'};
+const LEX={moss:'forest wood woodland moss fern tree plant garden herb botanical green leaf grove wild forage vegan',stone:'stone rock slate mountain hill minimal concrete city urban granite peak climb studio architecture',clay:'clay pottery ceramic bake bread desert terracotta kiln earth soil pot farm',lichen:'lichen fungi mushroom spore science honey bee pollen meadow citrus lemon',tide:'sea ocean coast surf swim river lake water fish kelp island beach salt boat harbour cornwall',ember:'autumn fire coffee camp smoke leather forge roast candle whisky craft workshop wood-fired',heath:'heather moor lavender flower wellness yoga tea skincare calm sleep floral bloom spa'};
+
+/* ---------- starter handwriting (font units, y up) ---------- */
+const A=arc;
+const P_=[L(0,0,0,700),[...L(0,700,250,700),...A(250,520,180,180,90,-90),...L(0,340)]];
+const ST={A:[L(0,0,250,700,500,0),L(110,280,390,280)],B:[L(0,0,0,700),[...L(0,700,240,700),...A(240,530,170,170,90,-90),...L(0,360)],[...L(0,360,270,360),...A(270,180,180,180,90,-90),...L(0,0)]],C:[A(300,350,290,350,45,315)],D:[L(0,0,0,700),[...L(0,700,180,700),...A(180,350,320,350,90,-90),...L(0,0)]],E:[L(470,700,0,700,0,0,480,0),L(0,360,380,360)],F:[L(470,700,0,700,0,0),L(0,360,380,360)],G:[[...A(310,350,300,350,50,360),...L(370,350)]],H:[L(0,0,0,700),L(480,0,480,700),L(0,360,480,360)],I:[L(0,0,0,700)],J:[[...L(400,700,400,200),...A(200,200,200,200,0,-180)]],K:[L(0,0,0,700),L(460,700,0,250),L(160,400,480,0)],L:[L(0,700,0,0,420,0)],M:[L(0,0,40,700,300,220,560,700,600,0)],N:[L(0,0,0,700,480,0,480,700)],O:[A(320,350,320,350,90,450)],P:P_,Q:[A(320,350,320,350,90,450),L(380,160,620,-40)],R:[...P_,L(220,340,480,0)],S:[[...A(250,530,230,170,20,270),...A(250,180,250,180,90,-160)]],T:[L(0,700,520,700),L(260,700,260,0)],U:[[...L(0,700,0,240),...A(250,240,250,240,180,360),...L(500,700)]],V:[L(0,700,260,0,520,700)],W:[L(0,700,160,0,330,520,500,0,660,700)],X:[L(0,700,500,0),L(500,700,0,0)],Y:[L(0,700,250,370,500,700),L(250,370,250,0)],Z:[L(0,700,480,700,0,0,500,0)],
+'0':[A(220,350,220,350,90,450)],'1':[L(40,560,200,700,200,0)],'2':[[...A(220,490,210,210,160,-30),...L(0,0,460,0)]],'3':[[...A(220,530,200,170,150,-90),...A(220,190,230,190,90,-150)]],'4':[L(360,0,360,700,0,220,480,220)],'5':[[...L(440,700,70,700,50,390),...A(240,220,230,220,140,-150)]],'6':[[...L(380,700),...A(240,210,230,210,150,-210)]],'7':[L(0,700,460,700,160,0)],'8':[A(230,530,180,170,-90,270),A(230,180,220,180,90,450)],'9':[A(220,490,210,210,0,360),L(430,490,380,0)],
+'.':[L(0,0)],',':[L(40,30,0,-120)],'!':[L(0,700,0,200),L(0,0)],'?':[[...A(200,520,200,180,160,-80),...L(210,220)],L(210,0)],'-':[L(0,300,260,300)],"'":[L(0,700,0,540)]};
+function starterGlyphs(st={},seed=2024){const r=rng(seed),g={},sl=st.slant??.09,wb=st.wobble??7,wd=st.width??1,bo=st.bounce??0;for(const ch in ST){let s=ST[ch].map(q=>q.map(p=>p.slice()));const xs=s.flat().map(p=>p[0]),dx=450-(Math.min(...xs)+Math.max(...xs))/2,sk=sl+(r()-.5)*.04,sc=.94+r()*.08,by=(r()-.5)*bo*2;s=s.map(q=>wobble(q.map(([x,y])=>[(x+dx-450)*sc*wd+450+y*sk,y*sc+by]),wb,r,20).map(p=>p.map(Math.round)));g[ch]={s,starter:1}}return g}
+const HANDS={moss:{slant:.09,wobble:7,width:1,bounce:0,w:70,sm:2},stone:{slant:.02,wobble:4,width:.9,bounce:0,w:56,sm:2},clay:{slant:.05,wobble:9,width:1.12,bounce:14,w:92,sm:3},lichen:{slant:.12,wobble:10,width:1,bounce:34,w:76,sm:2},tide:{slant:.22,wobble:8,width:1.05,bounce:18,w:62,sm:3},ember:{slant:.1,wobble:12,width:1.08,bounce:10,w:110,sm:1},heath:{slant:.14,wobble:5,width:.86,bounce:6,w:48,sm:3}};
+const ICSTYLE={moss:{badge:'none',fill:'line',wob:.8,w:5},stone:{badge:'square',fill:'line',wob:.4,w:4.5},clay:{badge:'stone',fill:'solid',wob:1,w:6},lichen:{badge:'stone',fill:'line',wob:1.3,w:5.5},tide:{badge:'circle',fill:'line',wob:.9,w:5},ember:{badge:'arch',fill:'solid',wob:1.1,w:6.5},heath:{badge:'arch',fill:'line',wob:.6,w:4}};
+const WORDS={moss:'Rooted · Quiet · Green',stone:'Steady · Honest · Clear',clay:'Warm · Handmade · Earthy',lichen:'Bright · Curious · Alive',tide:'Fresh · Salty · Free',ember:'Bold · Smoky · Crafted',heath:'Gentle · Calm · Wild'};
+
+/* ---------- state ---------- */
+const CHARSETS={caps:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',plus:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?-'",full:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,!?-'&:;()"};
+const KEY='fieldkit-v1';
+const fresh=()=>({v:1,name:'Fieldline',tag:'Slow goods from open country',mood:'moss',seed:7,pal:genPal('moss',rng(7)),locks:[0,0,0,0,0],ic:{w:5,wob:.8,fill:'line',badge:'none',fg:2,bg:0,seed:3},custom:[],font:{set:'caps',w:70,sm:2,ghost:true,text:'Fieldline, slow goods',glyphs:starterGlyphs()},brief:{about:'',make:'',where:''},gen:null,picks:[],genIcons:[makeMark(7,0),makeMark(7,1),makeMark(7,2)],palSrc:[],pseed:1,pen:{f:1,i:1},bg:{mode:'duotone',sh:2,hi:1}});
+let S=fresh();let firstVisit=true;
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1){S=merge(j);firstVisit=false}}catch(e){}
+function merge(j){const d=fresh();const o={...d,...j,ic:{...d.ic,...(j.ic||{})},font:{...d.font,...(j.font||{})}};if(!Array.isArray(o.pal)||o.pal.length!==5||!o.pal.every(h=>/^#[0-9a-f]{6}$/i.test(h)))o.pal=d.pal;if(!Array.isArray(o.locks))o.locks=d.locks;if(!Array.isArray(o.custom))o.custom=[];if(!MOODS[o.mood])o.mood='moss';if(!CHARSETS[o.font.set])o.font.set='caps';if(typeof o.font.glyphs!=='object'||!o.font.glyphs)o.font.glyphs={};o.pen={...d.pen,...(j.pen||{})};o.bg={...d.bg,...(j.bg||{})};if(!['duotone','tint','photo'].includes(o.bg.mode))o.bg.mode='duotone';if(!(o.bg.sh>=0&&o.bg.sh<5))o.bg.sh=2;if(!(o.bg.hi>=0&&o.bg.hi<5))o.bg.hi=1;o.brief={...d.brief,...(j.brief||{})};if(!Array.isArray(o.picks))o.picks=[];if(!Array.isArray(o.genIcons))o.genIcons=d.genIcons;if(!Array.isArray(o.palSrc))o.palSrc=[];o.name=String(o.name||'').slice(0,40);o.tag=String(o.tag||'').slice(0,80);return o}
+let saveT;const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},400)};
+const hist=[];const pushHist=()=>{hist.push(S.pal.slice());if(hist.length>40)hist.shift()};
+let photoURL=null;
+
+/* ---------- toast & downloads ---------- */
+let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3200)};
+let DL;async function dl(name,data){try{if(DL===undefined)DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DL=null}
+ if(!DL){try{const blob=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Saved '+name);return true}catch(e){toast("Downloads aren't available here. Try opening the page in a full browser.");return false}}
+ try{await DL.save({filename:name,data});toast('Saved '+name);return true}catch(e){const c=e&&e.code;toast(c==='declined'?'Download cancelled':c==='rate_limited'?'One moment, then try again':c==='host_unavailable'?'This app cannot save files. Open the page in a browser.':'Could not save '+name);return false}}
+const slug=s=>(String(s||'brand').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'brand');
+const svgToPng=(svg,w,h)=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};im.src=url});
+async function copy(t,label){try{await navigator.clipboard.writeText(t);toast(label+' copied')}catch(e){toast('Copy was blocked. Select the text and copy it yourself.')}}
+const dateStr=()=>new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/,/g,'').replace(/ (\d+) (\w+) (\d+)$/,' — $1 $2 — $3');
+
+/* ---------- icons ---------- */
+function makeMark(seed,v){const r=rng(seed*13+v*101+5),p1=r()*6.3,p2=r()*6.3,k=[5,6,7,8,9,11][Math.floor(r()*6)],blob=(cx,cy,f,n=96)=>{const o=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,rr=f(a);o.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}o[n]=o[0].slice();return o};
+ if(v===0)return{n:'Mark · sun',mark:1,s:[blob(50,50,a=>25+13*Math.max(0,Math.sin(a*k+p1))**2+2.5*Math.sin(a*3+p2)),ell(50,50,11+r()*4,6+r()*3,r()*40-20)]};
+ if(v===1)return{n:'Mark · pebble',mark:1,s:[blob(50,50,a=>37+4*Math.sin(a*2+p1)+2.5*Math.sin(a*3+p2)),blob(50+r()*8-4,48,a=>14+3*Math.sin(a*2+p2)+1.5*Math.sin(a*5+p1))]};
+ const n=3+Math.floor(r()*3),s=[];for(let i=0;i<n;i++){const a=(i/n*360-90+r()*10)*R;s.push(lens(50+6*Math.cos(a),50+6*Math.sin(a),50+40*Math.cos(a),50+40*Math.sin(a),9+r()*4))}s.push(circ(50,50,5));return{n:'Mark · bloom',mark:1,s}}
+const libOrdered=()=>{const p=S.picks||[];return[...p.map(n=>LIB.find(x=>x.n===n)).filter(Boolean),...LIB.filter(x=>!p.includes(x.n))]};
+const allIcons=()=>[...(S.genIcons||[]).map(g=>({...g,gen:1})),...libOrdered(),...S.custom.map(c=>({n:c.n,s:c.s,ws:c.ws,custom:1}))];
+function badgeD(b,seed){if(b==='circle')return'M50 3a47 47 0 1 0 .01 0Z';if(b==='square')return'M26 4H74Q96 4 96 26V74Q96 96 74 96H26Q4 96 4 74V26Q4 4 26 4Z';if(b==='arch')return'M10 96V46A40 40 0 0 1 90 46V96Z';if(b==='stone'){const r=rng(seed),p1=r()*6,p2=r()*6,o=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2,rr=44+3*Math.sin(a*2+p1)+2*Math.sin(a*3+p2);o.push([50+rr*Math.cos(a),52+rr*.92*Math.sin(a)])}o[36]=o[0];return pathD(o)+'Z'}return''}
+function iconGeom(it,idx,o){const r=rng(o.seed*1000+idx*97+1),am=it.custom?o.wob*.4:it.mark?o.wob*.5:o.wob;
+ return it.s.map((s,si)=>{const sh=[(r()-.5)*am*2,(r()-.5)*am*2];const p=wobble(s,am*1.5,r,3).map(([x,y])=>[x+sh[0],y+sh[1]]);const cl=isClosed(p);return{d:pathD(p)+(cl?'Z':''),cl,m:(it.ws&&it.ws[si])||1}})}
+function iconInner(it,idx,o){const fg=o.fgc,bg=o.bgc,gs=iconGeom(it,idx,o);
+ const paths=it.mark?`<path d="${gs.map(g=>g.d).join('')}" fill="${fg}" fill-rule="evenodd"/>`:gs.map(g=>`<path d="${g.d}" fill="${o.fill==='solid'&&g.cl?fg:'none'}"${g.m!==1?` stroke-width="${f1(o.w*g.m)}"`:''}/>`).join('');
+ const g=`<g fill="none" stroke="${fg}" stroke-width="${o.w}" stroke-linecap="round" stroke-linejoin="round">${paths}</g>`;
+ if(o.badge&&o.badge!=='none')return`<path d="${badgeD(o.badge,o.seed*31+idx)}" fill="${bg}"/><g transform="translate(18 18) scale(.64)">${g}</g>`;return g}
+const icOpts=(extra={})=>({...S.ic,fgc:S.pal[S.ic.fg],bgc:S.pal[S.ic.bg],...extra});
+const iconSVG=(idx,size=100,o=icOpts())=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104" width="${size}" height="${size}">${iconInner(allIcons()[idx],idx,o)}</svg>`;
+const appSVG=(idx,size)=>{const o=icOpts({badge:'none'});let bg=S.pal[S.ic.bg];if(bg===o.fgc)bg=S.pal[S.ic.fg===0?2:0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}"><rect width="100" height="100" fill="${bg}"/><g transform="translate(19 19) scale(.62)">${iconInner(allIcons()[idx],idx,o)}</g></svg>`};
+
+/* ---------- handwriting ---------- */
+function glyphStrokes(ch){let g=S.font.glyphs[ch];if(!g&&ch!==ch.toUpperCase())g=S.font.glyphs[ch.toUpperCase()];if(!g||!g.s.length)return null;return g.s.map((s,i)=>{const c=chaikin(s,S.font.sm).slice();c.m=(g.ws&&g.ws[i])||1;return c})}
+function metric(g){let mn=1e9,mx=-1e9;g.forEach(s=>s.forEach(p=>{mn=Math.min(mn,p[0]);mx=Math.max(mx,p[0])}));const w=S.font.w*Math.max(...g.map(s=>s.m||1));return{dx:50+w/2-mn,adv:Math.round(mx-mn+w+100)}}
+function handPaths(text){let x=0,d='';const parts={};for(const ch of text){if(ch===' '){x+=330;continue}const g=glyphStrokes(ch);if(!g){x+=330;continue}const m=metric(g);g.forEach(s=>{const pd=pathD(s.map(([px,py])=>[px+m.dx+x,-py])),k=(s.m||1).toFixed(2);parts[k]=(parts[k]||'')+pd;d+=pd});x+=m.adv}return{d,parts,w:Math.max(x,1)}}
+const handG=(hp,color,lw=S.font.w)=>Object.entries(hp.parts).map(([m,d])=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${f1(lw*m)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+function handSVG(text,color,cls=''){const h=handPaths(text);return`<svg class="${cls}" viewBox="-40 -880 ${h.w+80} 1160" aria-hidden="true">${handG(h,color)}</svg>`}
+const drawnChars=()=>Object.keys(S.font.glyphs).filter(k=>S.font.glyphs[k].s&&S.font.glyphs[k].s.length);
+function buildFont(){const ot=window.opentype;if(!ot)throw new Error('lib');const W0=S.font.w;
+ const outline=(path,pts,dx)=>{const W=W0*(pts.m||1),r=W/2,k=.5523*r;const q=resample(pts.map(([x,y])=>[x+dx,y]),Math.max(10,W*.5));const C=(x,y)=>{x=Math.round(x);y=Math.round(y);path.moveTo(x+r,y);path.curveTo(x+r,y+k,x+k,y+r,x,y+r);path.curveTo(x-k,y+r,x-r,y+k,x-r,y);path.curveTo(x-r,y-k,x-k,y-r,x,y-r);path.curveTo(x+k,y-r,x+r,y-k,x+r,y);path.close()};
+  q.forEach(p=>C(p[0],p[1]));for(let i=0;i<q.length-1;i++){const a=q[i],b=q[i+1],l=dist(a,b);if(l<1)continue;const nx=-(b[1]-a[1])/l*r,ny=(b[0]-a[0])/l*r,R4=[[a[0]-nx,a[1]-ny],[b[0]-nx,b[1]-ny],[b[0]+nx,b[1]+ny],[a[0]+nx,a[1]+ny]].map(p=>p.map(Math.round));path.moveTo(...R4[0]);path.lineTo(...R4[1]);path.lineTo(...R4[2]);path.lineTo(...R4[3]);path.close()}};
+ const glyphs=[new ot.Glyph({name:'.notdef',advanceWidth:500,path:new ot.Path()}),new ot.Glyph({name:'space',unicode:32,advanceWidth:330,path:new ot.Path()})];
+ const chars=new Set([...drawnChars(),...CHARSETS.full]);
+ for(const ch of chars){const code=ch.codePointAt(0);if(code===32)continue;const g=glyphStrokes(ch);if(!g)continue;const m=metric(g),path=new ot.Path();g.forEach(s=>outline(path,s,m.dx));glyphs.push(new ot.Glyph({name:'uni'+code.toString(16).toUpperCase().padStart(4,'0'),unicode:code,advanceWidth:m.adv,path}))}
+ const fam=(S.name||'Brand').replace(/[^A-Za-z0-9 ]/g,'').trim()+' Hand';
+ return new ot.Font({familyName:fam||'Field Hand',styleName:'Regular',unitsPerEm:1000,ascender:880,descender:-280,designer:S.name||'',glyphs})}
+const fontName=()=>slug(S.name)+'-hand.otf';
+async function dlFont(){try{const f=buildFont();await dl(fontName(),f.toArrayBuffer())}catch(e){toast(e.message==='lib'?'The font builder is still loading. Try again in a moment.':'Could not build the font')}}
+
+/* ---------- pad ---------- */
+function makePad(cv,o){const ctx=cv.getContext('2d');let st=[],ws=[],cur=null,raf=0;const[x0,x1,y0,y1]=o.box;
+ const sc=()=>cv.width/(x1-x0);
+ const toL=e=>{const b=cv.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;return[x0+px*(x1-x0),o.yUp?y1-py*(y1-y0):y0+py*(y1-y0)]};
+ const toP=([x,y])=>[(x-x0)/(x1-x0)*cv.width,(o.yUp?(y1-y)/(y1-y0):(y-y0)/(y1-y0))*cv.height];
+ const draw=()=>{raf=0;ctx.clearRect(0,0,cv.width,cv.height);o.guides(ctx,toP,cv,sc());ctx.strokeStyle='#f4f2ec';ctx.lineCap=ctx.lineJoin='round';st.forEach((s,si)=>{ctx.lineWidth=o.lw()*(ws[si]||1)*sc();ctx.beginPath();const p=s.map(toP);ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.stroke()})};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!b.width)return;cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d);draw()};
+ const pr=new ResizeObserver(size);pr.observe(cv);
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur=[toL(e)];st.push(cur);ws.push(o.pen());req()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const p=toL(ev);if(dist(p,cur[cur.length-1])>(x1-x0)/400)cur.push(p)}req()});
+ const end=()=>{if(!cur)return;cur=null;o.onChange&&o.onChange(st,ws)};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ return{get:()=>st,getW:()=>ws,set:(s,w)=>{st=(s||[]).map(x=>x.map(p=>p.slice()));ws=st.map((_,i)=>(w&&w[i])||1);req()},undo:()=>{st.pop();ws.pop();req();o.onChange&&o.onChange(st,ws)},clear:()=>{st=[];ws=[];req();o.onChange&&o.onChange(st,ws)},draw:req}}
+
+/* ---------- scene ---------- */
+function scene(){const p=S.pal,r=rng(S.seed*7+5),W=1600,H=1000;const sky1=mix(p[0],p[3],.22),sky2=mix(p[0],p[1],.3);
+ let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}" stop-opacity="0"/><stop offset=".5" stop-color="${p[0]}" stop-opacity=".3"/><stop offset="1" stop-color="${p[0]}" stop-opacity="0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`;
+ for(let i=0;i<6;i++){const t=i/5,base=360+i*100,a1=r()*6,a2=r()*6,q1=.0015+r()*.002,q2=.005+r()*.004,amp=70+r()*50-i*6;const y=x=>base+Math.sin(x*q1+a1)*amp+Math.sin(x*q2+a2)*amp*.35;
+  let d=`M0 ${H}`;for(let x=0;x<=W;x+=20)d+=`L${x} ${y(x).toFixed(1)}`;d+=`L${W} ${H}Z`;
+  const col=t<.5?mix(mix(p[0],p[1],.4),p[1],t*2):mix(p[1],p[2],(t-.5)*1.5);s+=`<path d="${d}" fill="${col}"/>`;
+  if(i===1||i===3)s+=`<rect y="${base-150}" width="${W}" height="240" fill="url(#ms)"/>`;
+  if(i>=3){const wc=mix(col,p[0],.25);for(let k=0;k<3;k++){const xs=r()*W*.8,len=220+r()*420,sl=(r()-.5)*.3;let wd='';for(let x=xs;x<xs+len;x+=16)wd+=(wd?'L':'M')+x.toFixed(0)+' '+(y(x)+40+k*36+(x-xs)*sl).toFixed(1);s+=`<path d="${wd}" stroke="${wc}" stroke-width="2" fill="none" opacity=".7"/>`}}
+  if(i===4){const hx=W*.6,hy=y(hx)+30;s+=`<g transform="translate(${hx} ${hy})"><rect x="-26" y="-18" width="52" height="20" fill="${mix(p[0],p[3],.25)}"/><path d="M-31 -17L0 -34L31 -17Z" fill="${mix(p[2],p[3],.35)}"/></g>`}}
+ $('#scene').innerHTML=s}
+
+/* ---------- render ---------- */
+function applyPal(){S.pal.forEach((h,i)=>document.documentElement.style.setProperty('--c'+i,h))}
+function renderHome(){$('#topName').textContent=S.name||'Your brand';$('#heroTag').textContent=S.tag;
+ const nm=S.name||'Your brand',ok=[...nm].every(c=>!/[A-Za-z0-9]/.test(c)||glyphStrokes(c));
+ $('#heroWords').textContent=S.gen?S.gen.words:'';$('#names').innerHTML=S.gen&&S.gen.names.length>1?'<span>Name ideas</span>'+S.gen.names.map(n=>`<button type="button" data-name="${esc(n)}" aria-pressed="${n===S.name}">${esc(n)}</button>`).join(''):'';
+ $('#heroT').innerHTML=`<span class="sr">${esc(nm)}</span>`+(ok?handSVG(nm,'#f4f2ec'):`<span class="fallback" aria-hidden="true">${esc(nm)}</span>`);
+ $('#pvMood').innerHTML=`<span style="font-size:20px;color:var(--ink)">${esc(MOODS[S.mood].l)}${S.palSrc.some(Boolean)?'<br><small style="font-size:13px;color:var(--dim)">colours from your pictures</small>':''}</span>`;
+ $('#pvPal').innerHTML=S.pal.map(h=>`<i class="dot" style="background:${h}"></i>`).join('');
+ const o=icOpts({fgc:'#f4f2ec',bgc:'rgba(255,255,255,.15)'});$('#pvIc').innerHTML=[0,2,5].map(i=>`<svg class="mi" viewBox="-2 -2 104 104">${iconInner(allIcons()[i],i,o)}</svg>`).join('');
+ const set=CHARSETS[S.font.set],mine=[...set].filter(c=>S.font.glyphs[c]&&!S.font.glyphs[c].starter).length;
+ $('#pvHand').innerHTML=`<span style="display:grid;gap:4px;justify-items:center">${[...'Abc'].every(c=>glyphStrokes(c))?handSVG('Abc','#f4f2ec').replace('<svg','<svg style="height:34px;width:auto"'):''}<span>${mine} of ${set.length} in your hand</span></span>`;
+ $('#pvKit').textContent=`5 colours · ${allIcons().length} icons · 1 font`;
+ $('#date').textContent=dateStr()}
+function renderMood(){$('#inName').value=S.name;$('#inTag').value=S.tag;
+ $('#moods').innerHTML=Object.entries(MOODS).map(([k,m])=>`<button class="mood" data-mood="${k}" aria-pressed="${S.mood===k}"><span class="sw">${genPal(k,rng(11)).map(h=>`<i style="background:${h}"></i>`).join('')}</span><b>${m.l}</b><small>${m.d}</small></button>`).join('');
+ const ks=Object.keys(PH).filter(k=>PH[k]);$('#moodSrc').textContent=ks.length?`Your colours were pulled from ${ks.length} picture${ks.length>1?'s':''} (${ks.map(k=>QL[k]).join(', ')}). Choosing a mood here swaps in that colour family instead.`:"Add up to three pictures in the bar on the main screen (what you're about, what you make, where you do it) and press Grow my kit. The key colours are pulled straight from them."}
+function renderPalette(){$('#swatches').innerHTML=S.pal.map((h,i)=>`<div class="swc"><label class="swb" style="background:${h}"><input type="color" value="${h}" data-i="${i}" aria-label="Change ${ROLES[i][0]} colour"></label><div class="meta"><b>${cname(h)}</b> <small>${ROLES[i][0]} · ${ROLES[i][1]}</small><br><code>${h.toUpperCase()}</code>${S.palSrc[i]?`<br><small>from ${QL[S.palSrc[i]]}</small>`:''}</div><button class="lock" data-lock="${i}" aria-pressed="${!!S.locks[i]}">${S.locks[i]?'Locked':'Lock'}</button></div>`).join('');
+ $('#palUndo').disabled=!hist.length;
+ const w=[30,30,30,7,3];$('#ratio').innerHTML=[0,2,1,3,4].map((i,k)=>`<i style="flex:${[38,22,26,9,5][k]};background:${S.pal[i]}" title="${ROLES[i][0]}"></i>`).join('');
+ const pairs=[[2,0,'Deep text on Paper'],[0,1,'Paper text on Primary'],[0,2,'Paper text on Deep'],[2,4,'Deep text on Accent'],[0,3,'Paper text on Support']];
+ $('#checks').innerHTML=pairs.map(([a,b,l])=>{const c=contrast(S.pal[a],S.pal[b]),t=c>=7?'AAA':c>=4.5?'AA':c>=3?'Large only':'Avoid';return`<li><span class="ex" style="background:${S.pal[b]};color:${S.pal[a]}">Aa</span><span>${l}</span><span class="r">${c.toFixed(1)}:1</span><span class="tag ${c>=4.5?'ok':''}">${t}</span></li>`}).join('');
+ $('#cssOut').textContent=cssVars();$$('#bgMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.bg.mode));$('#duoRow').hidden=S.bg.mode!=='duotone';const dc=k=>S.pal.map((h,i)=>`<button class="chip" type="button" style="background:${h}" data-${k}="${i}" aria-pressed="${S.bg[k]===i}" aria-label="${ROLES[i][0]}"></button>`).join('');$('#duoSh').innerHTML=dc('sh');$('#duoHi').innerHTML=dc('hi')}
+const cssVars=()=>`:root {\n${S.pal.map((h,i)=>`  --${ROLES[i][0].toLowerCase()}: ${h}; /* ${cname(h)} */`).join('\n')}\n}`;
+let sel=0;
+function renderIcons(){const o=icOpts();penUI('i');$('#icW').value=S.ic.w;$('#icWo').textContent=S.ic.w;$('#icWob').value=S.ic.wob;$('#icWobo').textContent=S.ic.wob.toFixed(1);
+ $$('#icFill button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ic.fill));$$('#icBadge button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ic.badge));
+ const chips=k=>S.pal.map((h,i)=>`<button class="chip" style="background:${h}" data-${k}="${i}" aria-pressed="${S.ic[k]===i}" aria-label="${ROLES[i][0]}"></button>`).join('');$('#icFg').innerHTML=chips('fg');$('#icBg').innerHTML=chips('bg');
+ const list=allIcons();if(sel>=list.length)sel=0;
+ const gbg=S.ic.badge==='none'?mix(S.pal[S.ic.bg],'#000000',0):S.pal[0];
+ $('#icGrid').innerHTML=list.map((it,i)=>`<button class="icb" data-ic="${i}" aria-pressed="${i===sel}" aria-label="${esc(it.n)}" style="background:${S.ic.badge==='none'?S.pal[S.ic.bg]:'transparent'}">${iconSVG(i,100,o).replace(/ width="100" height="100"/,'')}</button>`).join('');
+ const it=list[sel];$('#icName').textContent=it.n;$('#icDel').hidden=!(it.custom||it.gen);
+ $('#icBig').style.background=S.ic.badge==='none'?S.pal[S.ic.bg]:'transparent';$('#icBig').innerHTML=iconSVG(sel,100,o).replace(/ width="100" height="100"/,' width="100%" height="100%"');
+ $('#apps').innerHTML=[[64,'App icon'],[44,'Home screen'],[32,'Favicon 32'],[16,'Favicon 16']].map(([s,l])=>`<figure>${appSVG(sel,s)}<figcaption>${l}</figcaption></figure>`).join('')}
+let gi=0;
+function renderHand(){const set=CHARSETS[S.font.set];if(gi>=set.length)gi=0;$$('#setSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.font.set));
+ $('#strip').innerHTML=[...set].map((c,i)=>{const g=S.font.glyphs[c];return`<button class="gl ${g&&g.s.length?(g.starter?'starter':'mine'):''}" data-g="${i}" aria-current="${i===gi}">${esc(c)}</button>`}).join('');
+ const mine=[...set].filter(c=>S.font.glyphs[c]&&!S.font.glyphs[c].starter).length;$('#prog').textContent=`${mine} of ${set.length} drawn by you`;
+ $('#curCh').textContent=set[gi];$('#gGhost').checked=S.font.ghost;$('#fW').value=S.font.w;$('#fWo').textContent=S.font.w;$('#fSm').value=S.font.sm;$('#fSmo').textContent=['Off','Low','Medium','High'][S.font.sm];$('#fText').value=S.font.text;
+ {const gg=S.font.glyphs[set[gi]]||{s:[]};fpad.set(gg.s,gg.ws)}penUI('f');renderPreview();const cb=$('#strip [aria-current=true]');cb&&cb.scrollIntoView({block:'nearest',inline:'center'})}
+function renderPreview(){$('#fPrev').innerHTML=handSVG(S.font.text||'Type something',S.pal[2])}
+function sheetSVG(){const p=S.pal,W=1200,H=1680,bg=p[2],ink=p[0],ff='Hanken Grotesk,Helvetica,Arial,sans-serif';
+ const ln=y=>`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${ink}" stroke-opacity=".35" stroke-width="1.5"/>`;
+ const tx=(x,y,t,a='start',sz=18,op=1)=>`<text x="${x}" y="${y}" fill="${ink}" fill-opacity="${op}" font-family="${ff}" font-size="${sz}" letter-spacing="${sz<24?2:0}" text-anchor="${a}">${esc(t)}</text>`;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>`;
+ s+=tx(60,62,(S.name||'Brand').toUpperCase())+tx(600,62,'BRAND KIT','middle')+tx(1140,62,new Date().getFullYear()+'','end')+ln(96);
+ const hp=handPaths(S.name||'Brand'),sc=Math.min(230/880,1080/(hp.w+S.font.w));s+=`<g transform="translate(60 390) scale(${sc.toFixed(4)})">${handG(hp,ink)}</g>`;
+ s+=tx(60,470,S.tag,'start',30,.8)+ln(540)+tx(60,590,'PALETTE');
+ S.pal.forEach((h,i)=>{const x=60+i*216;s+=`<rect x="${x}" y="620" width="200" height="190" fill="${h}" stroke="${ink}" stroke-opacity=".25"/>`+tx(x,850,cname(h),'start',24)+tx(x,880,ROLES[i][0]+' '+h.toUpperCase(),'start',16,.7)});
+ s+=ln(930)+tx(60,980,'ICONS');const o=icOpts({fgc:ink,bgc:p[1]});allIcons().slice(0,12).forEach((it,i)=>{const x=60+(i%6)*184,y=1010+Math.floor(i/6)*170;s+=`<svg x="${x}" y="${y}" width="140" height="140" viewBox="-2 -2 104 104">${iconInner(it,i,o)}</svg>`});
+ s+=ln(1360)+tx(60,1410,'HANDWRITING');[['ABCDEFGHIJKLM',1510],['NOPQRSTUVWXYZ',1620]].forEach(([t,y])=>{const h=handPaths(t),k=Math.min(80/700,1080/h.w);s+=`<g transform="translate(60 ${y}) scale(${k.toFixed(4)})">${handG(h,p[4])}</g>`});
+ return s+'</svg>'}
+function palSVG(){let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360"><rect width="1000" height="360" fill="#ffffff"/>`;S.pal.forEach((h,i)=>{s+=`<rect x="${i*200}" y="0" width="200" height="260" fill="${h}"/><text x="${i*200+16}" y="296" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#222">${cname(h)} · ${ROLES[i][0]}</text><text x="${i*200+16}" y="324" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#666">${h.toUpperCase()}</text>`});return s+'</svg>'}
+const palJSON=()=>JSON.stringify({brand:S.name,colours:S.pal.map((h,i)=>({role:ROLES[i][0],name:cname(h),hex:h.toUpperCase(),rgb:hex2rgb(h),use:ROLES[i][1]}))},null,2);
+function renderKit(){$('#sheet').innerHTML=sheetSVG().replace(/ width="1200" height="1680"/,'')}
+const R_={mood:renderMood,palette:renderPalette,icons:renderIcons,hand:renderHand,kit:()=>{renderKit();renderPosters()},project:()=>{}};
+function refresh(){applyPal();if(!photoURL)scene();renderHome();renderBackdrop();if(cur)R_[cur]();persist()}
+
+/* ---------- drawer ---------- */
+const FLOW=['mood','palette','icons','hand','kit'],TITLES={mood:'Mood',palette:'Palette',icons:'Icons',hand:'Handwriting',kit:'Kit & export',project:'Project'};let cur=null,lastFocus=null;
+function open(id){cur=id;lastFocus=lastFocus||document.activeElement;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));const i=FLOW.indexOf(id);$('#dStep').textContent=i<0?'Save and load':`Step ${i+1} of 5`;$('#dTitle').textContent=TITLES[id];
+ $('#dBack').style.visibility=i>0?'visible':'hidden';$('#dNext').textContent=i<0||i===4?'Done':'Next: '+TITLES[FLOW[i+1]];
+ document.body.classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#dBody').scrollTop=0;R_[id]();setTimeout(()=>$('#dClose').focus(),50)}
+function close(){document.body.classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');cur=null;lastFocus&&lastFocus.focus&&lastFocus.focus();lastFocus=null}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){lastFocus=g;open(g.dataset.go)}});
+$('#topProj').onclick=()=>open('project');$('#dClose').onclick=close;$('#scrim').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+$('#dNext').onclick=()=>{const i=FLOW.indexOf(cur);if(i<0||i===4)close();else open(FLOW[i+1])};
+$('#dBack').onclick=()=>{const i=FLOW.indexOf(cur);if(i>0)open(FLOW[i-1])};
+
+/* ---------- mood ---------- */
+$('#inName').oninput=e=>{S.name=e.target.value;refresh()};$('#inTag').oninput=e=>{S.tag=e.target.value;refresh()};
+$('#moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;pushHist();S.mood=b.dataset.mood;S.seed=Math.floor(Math.random()*1e6);const np=genPal(S.mood,rng(S.seed));S.pal=S.pal.map((h,i)=>S.locks[i]?h:np[i]);S.palSrc=[];refresh()};
+
+/* ---------- pictures ---------- */
+const QL={about:"what you're about",make:'what you make',where:'where you do it'};
+const PH={about:null,make:null,where:null};
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function clearPhoto(){$('#photo').hidden=true;$('#scene').style.display='';photoURL=null;renderBackdrop()}
+function setBackdrop(){const k=['where','about','make'].find(k=>PH[k]);if(!k){clearPhoto();return}photoURL=PH[k].url;const im=$('#photo');im.onload=renderBackdrop;im.src=photoURL;im.hidden=false;$('#scene').style.display='none'}
+function slotUI(k){const ph=$('#ph-'+k);ph.classList.toggle('has',!!PH[k]);let im=ph.querySelector('img');if(PH[k]){if(!im){im=document.createElement('img');im.alt='';ph.appendChild(im)}im.src=PH[k].url}else if(im)im.remove();ph.querySelector('span').hidden=!!PH[k];$(`[data-rm="${k}"]`).hidden=!PH[k]}
+$('#gen').addEventListener('change',async e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=='file')return;const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);try{const img=await loadImg(url);const old=PH[k];PH[k]={url,img};slotUI(k);if(old){if(photoURL===old.url)setBackdrop();URL.revokeObjectURL(old.url)}$('#gstat').textContent='Picture added. Press Grow my kit when you are ready.'}catch(_){URL.revokeObjectURL(url);toast('That picture could not be read')}});
+$('#gen').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm,old=PH[k];PH[k]=null;slotUI(k);if(old){if(photoURL===old.url){setBackdrop();refresh()}URL.revokeObjectURL(old.url)}});
+function clusters(img,k=6){const c=document.createElement('canvas');c.width=c.height=56;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,56,56);const d=x.getImageData(0,0,56,56).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2]]);px.sort((a,b)=>a[0]+a[1]+a[2]-b[0]-b[1]-b[2]);
+ let ce=[...Array(k)].map((_,j)=>px[Math.floor((j+.5)*px.length/k)].slice()),cnt=[];
+ for(let it=0;it<10;it++){const sm=ce.map(()=>[0,0,0]);cnt=ce.map(()=>0);for(const p of px){let b=0,bd=1e9;ce.forEach((c,i)=>{const dd=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(dd<bd){bd=dd;b=i}});cnt[b]++;sm[b][0]+=p[0];sm[b][1]+=p[1];sm[b][2]+=p[2]}ce=ce.map((c,i)=>cnt[i]?sm[i].map(v=>v/cnt[i]):c)}
+ return ce.map((c,i)=>({n:cnt[i]/px.length,h:rgb2hsl(c)})).filter(c=>c.n>0)}
+function ground(p){const lim=[[35,86,96,0],[60,24,58,0],[38,6,17,0],[55,28,72,0],[80,40,66,30]];return p.map((x,i)=>{const[h,s,l]=rgb2hsl(hex2rgb(x));return hsl2hex(h,clamp(s,lim[i][3],lim[i][0]),clamp(l,lim[i][1],lim[i][2]))})}
+const hueD=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
+function palFromPhotos(M=PH){const all=[];for(const k of ['where','make','about'])if(M[k])clusters(M[k].img).forEach(c=>all.push({...c,k}));if(!all.length)return null;
+ const used=new Set(),take=arr=>{const c=arr.find(x=>x&&!used.has(x));if(c)used.add(c);return c};
+ const byL=[...all].sort((a,b)=>a.h[2]-b.h[2]);const paper=take([...byL].reverse()),deep=take(byL);
+ const mid=all.filter(c=>c.h[2]>18&&c.h[2]<82),wt=c=>c.n*(.4+c.h[1]/100),pref=k=>mid.filter(c=>c.k===k).sort((a,b)=>wt(b)-wt(a));
+ const pri=take([...pref('where'),...pref('make'),...pref('about'),...all]);
+ const sup=take([...['make','about','where'].flatMap(pref).filter(c=>!pri||hueD(c.h[0],pri.h[0])>25||Math.abs(c.h[2]-pri.h[2])>18),...all]);
+ const vivid=c=>c.h[1]*(1-Math.abs(c.h[2]-55)/70);const acc=take([...all].sort((a,b)=>vivid(b)-vivid(a)));
+ const raw=[paper,pri,deep,sup,acc],def=[[45,20,92],[95,30,38],[110,20,12],[25,35,50],[42,65,56]];
+ return{pal:ground(raw.map((c,i)=>hsl2hex(...(c?c.h:def[i])))),src:raw.map(c=>c?c.k:null)}}
+
+/* ---------- generator (no AI: keywords + pictures + seeded randomness) ---------- */
+const STOP=new Set('and the for with from our your that this are into out about make made making where who what have has all its but not you a an of in on at by to or my we us is it'.split(' '));
+const tokens=t=>(t||'').toLowerCase().split(/[^a-zà-ɏ-]+/).filter(w=>w.length>2&&!STOP.has(w));
+const hit=(w,lex)=>lex.split(' ').some(x=>x===w||(w.length>3&&x.length>3&&(x.startsWith(w)||w.startsWith(x))));
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+const sing=w=>w.length>4&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+function bestMood(words,pal){const sc={};for(const m in LEX)sc[m]=words.filter(w=>hit(w,LEX[m])).length;const best=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];if(sc[best]>0)return best;
+ if(pal){const[h,s]=rgb2hsl(hex2rgb(pal[1]));if(s<14)return'stone';if(h<45||h>=345)return s>45?'ember':'clay';if(h<70)return'lichen';if(h<165)return'moss';if(h<255)return'tide';return'heath'}return'moss'}
+function pickIcons(words,r){return LIB.map(it=>({n:it.n,s:words.filter(w=>hit(w,TAGS[it.n])).length+r()*.6})).sort((a,b)=>b.s-a.s).slice(0,8).map(x=>x.n)}
+function makeNames(b,mood,r){const A=tokens(b.about),M=tokens(b.make),W=tokens(b.where.split(',')[0]),pool=[...W,...A,...M],mw=MOODS[mood].l,pick=a=>sing(a[Math.floor(r()*a.length)]);
+ if(!pool.length)return[mw+'grove',mw+' Field',mw+'wick'];
+ const SUF=['grove','wick','field','hollow','moss','stone','croft','well','fern','wood','bloom','house'];
+ const T=[()=>cap(pick(W.length?W:pool))+' '+cap(pick(M.length?M:pool)),()=>{const w=pick(pool);return cap(w.length>6?w.slice(0,5):w)+SUF[Math.floor(r()*SUF.length)]},()=>'The '+cap(pick(A.length?A:pool))+' '+['Workshop','Store','Studio','Supply','Kitchen','Press','Company'][Math.floor(r()*7)],()=>mw+' '+cap(pick(M.length?M:pool)),()=>cap(pick(pool))+' '+mw];
+ const out=new Set();for(let i=0;i<40&&out.size<3;i++){const n=T[Math.floor(r()*T.length)]();if(!/^(\w+) \1$/i.test(n))out.add(n.slice(0,26))}return[...out]}
+function makeTag(b,r){const M=tokens(b.make).map(sing),A=tokens(b.about),W=b.where.split(',')[0].trim();const m=(b.make.split(',')[0].trim().toLowerCase()||(M[0]?M[0]+'s':'good things')).slice(0,40);
+ const T=[()=>`${cap(m)} made slowly${W?' · '+W:''}`,()=>`${cap(m)}, rooted in ${A[0]||'nature'}`,()=>`Small-batch ${m}${W?' · '+W:''}`,()=>`${cap(A[0]||'slow')} days, honest ${m}`];return T[Math.floor(r()*T.length)]().slice(0,80)}
+let lastKey='',spin=0;
+function grow(){const b={about:$('#q-about').value.trim(),make:$('#q-make').value.trim(),where:$('#q-where').value.trim()},nPh=Object.values(PH).filter(Boolean).length;
+ if(!b.about&&!b.make&&!b.where&&!nPh){$('#gstat').textContent='Type a few words or add a picture in any of the three boxes first.';$('#q-about').focus();return}
+ const key=JSON.stringify(b)+Object.values(PH).map(p=>p?p.url:'').join();spin=key===lastKey?spin+1:0;lastKey=key;
+ const seed=(hash(key)+spin*7919)>>>0,r=rng(seed),words=tokens([b.about,b.make,b.where].join(' '));S.brief=b;pushHist();
+ const fp=palFromPhotos(),mood=bestMood(words,fp&&fp.pal);S.mood=mood;S.seed=seed%1e6;
+ let pal=fp?fp.pal:genPal(mood,r);if(fp&&spin){const alt=genPal(mood,r);pal=pal.map((h,i)=>i>2?mix(h,alt[i],.2+r()*.3):h)}
+ S.pal=S.pal.map((h,i)=>S.locks[i]?h:pal[i]);S.palSrc=fp?fp.src:[];
+ S.picks=pickIcons(words,r);S.genIcons=[0,1,2].map(v=>makeMark(seed,v));
+ Object.assign(S.ic,ICSTYLE[mood],{seed:seed%1e5});S.ic.fg=S.ic.badge==='none'?2:0;S.ic.bg=S.ic.badge==='none'?0:(contrast(S.pal[0],S.pal[1])>=3?1:2);
+ const hs=HANDS[mood],ng=starterGlyphs({...hs,slant:hs.slant+(r()-.5)*.06,wobble:hs.wobble*(.8+r()*.4)},seed);for(const ch in ng){const g=S.font.glyphs[ch];if(!g||g.starter)S.font.glyphs[ch]=ng[ch]}S.font.w=hs.w;S.font.sm=hs.sm;
+ const names=makeNames(b,mood,r);S.gen={names,words:WORDS[mood]};S.name=names[0];S.tag=makeTag(b,r);S.font.text=S.name;S.pseed=seed%997+1;
+ setBackdrop();sel=0;refresh();
+ const parts=[nPh?`${nPh} picture${nPh>1?'s':''}`:'',words.length?`${words.length} keyword${words.length>1?'s':''}`:''].filter(Boolean).join(' and ');
+ $('#gstat').textContent=`Grown from ${parts}. Mood: ${MOODS[mood].l}. Tap a square to fine-tune, or press Grow again for another take.`;$('#grow b').textContent='Grow again';}
+$('#gen').addEventListener('submit',e=>{e.preventDefault();grow()});
+$('#gen').addEventListener('input',e=>{if(e.target.type==='text'){lastKey=''}});
+$('#names').onclick=e=>{const b=e.target.closest('[data-name]');if(!b)return;S.name=b.dataset.name;S.font.text=S.name;refresh()};
+
+/* ---------- stylised posters ---------- */
+const POSTERS=[['Stamp','stamp'],['Field notes','notes'],['Motion','motion'],['Print','print']];
+const hexA=(h,a)=>`rgba(${hex2rgb(h).join(',')},${a})`;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+async function sources(){const s=['where','make','about'].filter(k=>PH[k]).map(k=>PH[k].img);if(s.length)return s;const bg=$$('.bgp').filter(i=>i.complete&&i.naturalWidth);if(bg.length){try{const t=document.createElement('canvas').getContext('2d');t.drawImage(bg[0],0,0,1,1);t.getImageData(0,0,1,1);return bg}catch(_){}}if(!$('#scene').innerHTML)scene();const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">${$('#scene').innerHTML}</svg>`;const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{return[await loadImg(u)]}finally{URL.revokeObjectURL(u)}}
+function cover(x,img,w,h,z=1){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,s=Math.max(w/iw,h/ih)*z,dw=iw*s,dh=ih*s;x.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}
+function treat(x,mode,p){const w=x.canvas.width,h=x.canvas.height,id=x.getImageData(0,0,w,h),d=id.data,P=p.map(hex2rgb),L=c=>c[0]*.3+c[1]*.59+c[2]*.11,sorted=[...P].sort((a,b)=>L(a)-L(b));
+ const hist=new Uint32Array(256);let tot=0;for(let i=0;i<d.length;i+=16){hist[L([d[i],d[i+1],d[i+2]])|0]++;tot++}let acc=0,lo=0,hi=255;for(let v=0;v<256;v++){acc+=hist[v];if(acc<tot*.02)lo=v;if(acc<tot*.98)hi=v}const span=Math.max(40,hi-lo);
+ const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ for(let i=0,px=0;i<d.length;i+=4,px++){let l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11-lo)/span;l=l<0?0:l>1?1:l;let c;
+  if(mode==='duo')c=lerp(P[2],P[0],l);
+  else if(mode==='post'){const xx=px%w,yy=(px/w)|0,t=l+(B[(yy&3)*4+(xx&3)]/16-.5)*.25;c=sorted[Math.max(0,Math.min(4,Math.floor(t*5)))]}
+  else{const t=l<.5?lerp(P[2],P[1],l*2):lerp(P[1],P[0],(l-.5)*2);c=mode==='tint'?[d[i]*.42+t[0]*.58,d[i+1]*.42+t[1]*.58,d[i+2]*.42+t[2]*.58]:t}
+  const n=(Math.random()-.5)*16;d[i]=c[0]+n;d[i+1]=c[1]+n;d[i+2]=c[2]+n}
+ x.putImageData(id,0,0)}
+function drawIcon(x,idx,X,Y,size,color){const list=allIcons(),i=Math.min(idx,list.length-1),it=list[i],o=icOpts({fgc:color}),gs=iconGeom(it,i,o);x.save();x.translate(X,Y);x.scale(size/100,size/100);x.strokeStyle=x.fillStyle=color;x.lineWidth=o.w;x.lineCap=x.lineJoin='round';
+ if(it.mark)x.fill(new Path2D(gs.map(g=>g.d).join('')),'evenodd');else gs.forEach(g=>{const P=new Path2D(g.d);x.lineWidth=o.w*g.m;if(o.fill==='solid'&&g.cl)x.fill(P);x.stroke(P)});x.restore()}
+function drawHand(x,text,X,Y,h,maxW,color,align='left',lw=S.font.w){const hp=handPaths(text);if(!hp.d)return 0;const s=Math.min(h/700,maxW/hp.w),w=hp.w*s;x.save();x.translate(align==='center'?X-w/2:X,Y);x.scale(s,s);x.strokeStyle=color;x.lineCap=x.lineJoin='round';for(const[m,d]of Object.entries(hp.parts)){x.lineWidth=lw*m;x.stroke(new Path2D(d))}x.restore();return w}
+function wrap(x,t,maxW){const out=[];let line='';for(const w of String(t).split(' ')){const tr=line?line+' '+w:w;if(x.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr}if(line)out.push(line);return out}
+function poster(kind,W,src){const c=document.createElement('canvas');c.width=W;c.height=Math.round(W*4/3);const x=c.getContext('2d',{willReadFrequently:true}),k=W/1200,H=1600,p=S.pal,r=rng(S.pseed*31+kind.length*7);const reset=()=>x.setTransform(k,0,0,k,0,0);reset();
+ const g=S.genIcons.length,mk=g?(S.pseed%g):0,img=src[0],img2=src[1]||src[0],img3=src[2]||src[0],nm=S.name||'Brand',ink=p[0];
+ const text=(t,X,Y,al='left',sz=22,col=ink,wt=500)=>{x.font=`${wt} ${sz}px "Hanken Grotesk",sans-serif`;x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(t,X,Y)};
+ const line=(a,b,c2,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()};
+ if(kind==='stamp'){cover(x,img,1200,H);treat(x,'tri',p);reset();x.fillStyle=hexA(p[0],.1);x.fillRect(0,0,1200,H);
+  x.strokeStyle=ink;x.lineWidth=12;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(pathD(wobble([[150,290],[1050,290],[1050,1010],[150,1010],[150,290]],5,r,30))));
+  drawIcon(x,mk,300,350,600,ink);drawHand(x,nm,600,1250,170,1000,ink,'center');text(S.tag,600,1350,'center',30,ink,400);text(nm.toUpperCase(),60,84,'left',20);text((WORDS[S.mood]||'').toUpperCase(),1140,84,'right',20)}
+ else if(kind==='notes'){cover(x,img2,1200,H);treat(x,'tint',p);reset();x.fillStyle='rgba(0,0,0,.14)';x.fillRect(0,0,1200,H);x.strokeStyle=hexA(ink,.9);x.lineWidth=2;
+  const L1=820,L2=1040,L3=1230,L4=1430;[L1,L2,L3,L4].forEach(y=>line(40,y,1160,y));[[240,L1,L2],[960,L1,L2],[240,L3,L4],[600,L3,L4],[960,L3,L4]].forEach(([X,a,b])=>line(X,a,X,b));
+  drawIcon(x,g,80,L1+50,120,ink);drawIcon(x,g+1,410,L1+20,180,ink);drawIcon(x,g+2,620,L1+30,160,ink);
+  x.font='400 30px "Hanken Grotesk",sans-serif';const wl=wrap(x,(S.brief.where||MOODS[S.mood].d),170).slice(0,4);wl.forEach((t,i)=>text(t,985,L1+60+i*38,'left',26));
+  x.font='300 36px "Hanken Grotesk",sans-serif';wrap(x,'“'+S.tag+'”',1080).slice(0,2).forEach((t,i)=>text(t,60,L2+80+i*48,'left',36,ink,300));text('— '+nm,1140,L3-26,'right',22);
+  drawIcon(x,g+3,80,L3+40,120,ink);x.setLineDash([18,14]);x.lineWidth=4;x.stroke(new Path2D(pathD(wobble([[280,L3+60],[380,L3+150],[460,L3+70],[560,L3+160]],10,r,12))));x.setLineDash([]);
+  drawIcon(x,g+4,700,L3+30,140,ink);p.forEach((h,i)=>text(cname(h)+'  '+h.toUpperCase(),985,L3+44+i*30,'left',18));
+  const nw=nm.length>11?nm.split(/\s+/).sort((a,b)=>b.length-a.length)[0]:nm,ch=[...nw.replace(/\s/g,'')].slice(0,12),step=ch.length>1?1060/(ch.length-1):0;ch.forEach((cc,i)=>drawHand(x,cc,ch.length>1?70+i*step:600,1560,95,200,ink,'center'))}
+ else if(kind==='motion'){x.fillStyle=p[2];x.fillRect(0,0,1200,H);for(let i=0;i<24;i++){x.globalAlpha=.085;x.save();x.translate((i-12)*24,0);cover(x,img3,1200,H,1.15);x.restore()}x.globalAlpha=1;x.fillStyle=hexA(p[2],.15);x.fillRect(0,0,1200,H);
+  drawIcon(x,(mk+1)%Math.max(1,g||1),370,430,460,ink);const t=nm.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12),ck=t.match(/.{1,3}/g)||[];ck.forEach((s2,i)=>text(s2,60,H-60-(ck.length-1-i)*42,'left',40,ink,600));text(S.brief.where?S.brief.where.split(',')[0].toUpperCase():'',1140,H-60,'right',20)}
+ else{const bg=mix(p[3],p[2],.3);x.fillStyle=bg;x.fillRect(0,0,1200,H);for(let i=0;i<6000;i++){x.fillStyle=r()<.5?hexA(p[2],.35):hexA(p[0],.16);x.fillRect(r()*1200,r()*H,1+r()*3,1+r()*2)}
+  const col=contrast(p[4],bg)>2.2?p[4]:p[0];x.globalAlpha=.55;for(let i=0;i<7;i++)drawIcon(x,g+Math.floor(r()*6),r()*1100-20,r()*1350,70+r()*70,col);x.globalAlpha=1;
+  const ws=nm.trim().split(/\s+/),t=nm.replace(/\s/g,''),rows=[];if(ws.length>1&&ws.length<=3&&ws.every(w=>w.length<=9))rows.push(...ws);else{const n=t.length<=4?1:t.length<=8?2:3,per=Math.ceil(t.length/n);for(let i=0;i<t.length;i+=per)rows.push(t.slice(i,i+per))}const rh=1200/rows.length;
+  rows.forEach((row,i)=>drawHand(x,row,600,110+(i+1)*rh-rh*.12,rh*.82,1060,col,'center',S.font.w*1.7));text(S.tag,600,1460,'center',30,col,600);text(S.brief.where?'Made in '+S.brief.where.split(',')[0]:WORDS[S.mood],600,1505,'center',22,col,400)}
+ return c}
+let rid=0;
+async function renderPosters(){const my=++rid,box=$('#posters');try{await document.fonts.ready}catch(_){}const src=await sources().catch(()=>[]);if(my!==rid||!src.length)return;
+ box.innerHTML=POSTERS.map(([l,k])=>`<figure><canvas data-pc="${k}"></canvas><figcaption><span>${l}</span><button class="btn" data-pdl="${k}">PNG</button></figcaption></figure>`).join('');
+ for(const[,k]of POSTERS){await new Promise(r=>setTimeout(r,0));if(my!==rid)return;const c=poster(k,600,src);c.dataset.pc=k;box.querySelector(`[data-pc="${k}"]`).replaceWith(c)}}
+const canvasBlob=c=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+$('#posters').onclick=async e=>{const b=e.target.closest('[data-pdl]');if(!b)return;try{const c=poster(b.dataset.pdl,1200,await sources());await dl(`${slug(S.name)}-poster-${b.dataset.pdl}.png`,await canvasBlob(c))}catch(_){toast('Could not draw the poster')}};
+$('#posterShuffle').onclick=()=>{S.pseed=(S.pseed%997)+1+Math.floor(Math.random()*50);persist();renderPosters()};
+
+/* ---------- palette ---------- */
+$('#palNew').onclick=()=>{pushHist();S.seed=Math.floor(Math.random()*1e6);const np=genPal(S.mood,rng(S.seed));S.pal=S.pal.map((h,i)=>S.locks[i]?h:np[i]);refresh()};
+$('#palUndo').onclick=()=>{if(!hist.length)return;S.pal=hist.pop();refresh()};
+$('#swatches').addEventListener('focusin',e=>{if(e.target.type==='color')pushHist()});
+$('#swatches').addEventListener('input',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;S.pal[i]=e.target.value;e.target.parentNode.style.background=e.target.value;applyPal();if(!photoURL)scene();renderHome();renderBackdrop();persist()});
+$('#swatches').addEventListener('change',()=>renderPalette());
+$('#swatches').addEventListener('click',e=>{const b=e.target.closest('[data-lock]');if(!b)return;const i=+b.dataset.lock;S.locks[i]=S.locks[i]?0:1;renderPalette();persist()});
+$('#cpCss').onclick=()=>copy(cssVars(),'CSS');$('#cpHex').onclick=()=>copy(S.pal.map((h,i)=>`${ROLES[i][0]} ${cname(h)} ${h.toUpperCase()}`).join('\n'),'Hex codes');
+
+/* ---------- icons ---------- */
+$('#icW').oninput=e=>{S.ic.w=+e.target.value;refresh()};$('#icWob').oninput=e=>{S.ic.wob=+e.target.value;refresh()};
+$('#icFill').onclick=e=>{const b=e.target.closest('button');if(b){S.ic.fill=b.dataset.v;refresh()}};
+$('#icBadge').onclick=e=>{const b=e.target.closest('button');if(b){S.ic.badge=b.dataset.v;refresh()}};
+$('#icFg').onclick=e=>{const b=e.target.closest('[data-fg]');if(b){S.ic.fg=+b.dataset.fg;refresh()}};
+$('#icBg').onclick=e=>{const b=e.target.closest('[data-bg]');if(b){S.ic.bg=+b.dataset.bg;refresh()}};
+$('#icShuffle').onclick=()=>{S.ic.seed=Math.floor(Math.random()*1e5);refresh()};
+$('#icSwap').onclick=()=>{[S.ic.fg,S.ic.bg]=[S.ic.bg,S.ic.fg];refresh()};
+$('#icGrid').onclick=e=>{const b=e.target.closest('[data-ic]');if(b){sel=+b.dataset.ic;renderIcons()}};
+const icFile=i=>slug(allIcons()[i].n);
+const icSolo=i=>S.ic.badge==='none'?iconSVG(i,512):iconSVG(i,512);
+$('#dlSvg').onclick=()=>dl(`${slug(S.name)}-${icFile(sel)}.svg`,iconSVG(sel,512));
+$('#dlPng').onclick=async()=>{try{await dl(`${slug(S.name)}-${icFile(sel)}.png`,await svgToPng(iconSVG(sel,512),512,512))}catch(e){toast('Could not draw the PNG')}};
+$('#dlApp').onclick=async()=>{try{await dl(`${slug(S.name)}-${icFile(sel)}-app-1024.png`,await svgToPng(appSVG(sel,1024),1024,1024))}catch(e){toast('Could not draw the PNG')}};
+$('#icDel').onclick=()=>{const g=S.genIcons.length,it=allIcons()[sel];if(it.gen)S.genIcons.splice(sel,1);else if(it.custom)S.custom.splice(sel-g-LIB.length,1);else return;sel=0;refresh();toast('Icon removed')};
+const ipad=makePad($('#icPad'),{box:[0,100,0,100],yUp:false,lw:()=>S.ic.w,pen:()=>S.pen.i,guides:(c,P,cv)=>{c.strokeStyle='rgba(244,242,236,.18)';c.lineWidth=1;c.setLineDash([4,6]);c.beginPath();const a=P([50,50]),r=40/100*cv.width;c.arc(a[0],a[1],r,0,7);c.moveTo(a[0],0);c.lineTo(a[0],cv.height);c.moveTo(0,a[1]);c.lineTo(cv.width,a[1]);c.stroke();c.setLineDash([])}});
+$('#icpUndo').onclick=()=>ipad.undo();$('#icpClear').onclick=()=>ipad.clear();
+$('#icpAdd').onclick=()=>{const st=ipad.get();if(!st.length){toast('Draw something first');return}S.custom.push({n:'Drawn '+(S.custom.length+1),s:st.map(s=>resample(s,1.5).map(p=>p.map(f1))),ws:ipad.getW().slice()});sel=allIcons().length-1;ipad.clear();refresh();toast('Added to your icon set')};
+async function iconZipInto(z,dir=''){const list=allIcons();for(let i=0;i<list.length;i++){const n=String(i+1).padStart(2,'0')+'-'+slug(list[i].n);z.file(`${dir}icons/svg/${n}.svg`,iconSVG(i,512));z.file(`${dir}icons/png/${n}.png`,await svgToPng(iconSVG(i,512),512,512));z.file(`${dir}icons/app-icons/${n}-1024.png`,await svgToPng(appSVG(i,1024),1024,1024))}}
+$('#dlIcons').onclick=async()=>{if(!window.JSZip){toast('The zip tool is still loading. Try again in a moment.');return}toast('Packing icons…');try{const z=new JSZip();await iconZipInto(z);await dl(slug(S.name)+'-icons.zip',await z.generateAsync({type:'blob'}))}catch(e){toast('Could not pack the icons')}};
+
+/* ---------- handwriting ---------- */
+const fpad=makePad($('#fPad'),{box:[0,1000,-250,850],yUp:true,lw:()=>S.font.w,pen:()=>S.pen.f,
+ guides:(c,P,cv,k)=>{const set=CHARSETS[S.font.set],ch=set[gi];if(S.font.ghost){c.fillStyle='rgba(244,242,236,.1)';c.font=`300 ${Math.round(700*k/.72)}px "Hanken Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';const b=P([450,0]);c.fillText(ch,b[0],b[1])}
+  c.lineWidth=1;[[700,'Capitals',1],[480,'Lower case',0],[0,'Baseline',2],[-200,'Tails',0]].forEach(([y,l,s])=>{const a=P([0,y]);c.strokeStyle=s===2?'rgba(244,242,236,.6)':'rgba(244,242,236,.25)';c.setLineDash(s?[]:[5,6]);c.beginPath();c.moveTo(0,a[1]);c.lineTo(cv.width,a[1]);c.stroke();c.fillStyle='rgba(244,242,236,.45)';c.font=`${Math.round(11*Math.min(devicePixelRatio||1,2))}px "Hanken Grotesk",sans-serif`;c.textAlign='right';c.fillText(l,cv.width-6,a[1]-5)});c.setLineDash([])},
+ onChange:(st,ws)=>{const ch=CHARSETS[S.font.set][gi];if(st.length)S.font.glyphs[ch]={s:st.map(s=>resample(s,6).map(p=>p.map(Math.round))),ws:ws.slice(),starter:0};else delete S.font.glyphs[ch];
+  const b=$(`#strip [data-g="${gi}"]`);if(b)b.className='gl '+(st.length?'mine':'');const set=CHARSETS[S.font.set];$('#prog').textContent=`${[...set].filter(c=>S.font.glyphs[c]&&!S.font.glyphs[c].starter).length} of ${set.length} drawn by you`;renderPreview();renderHome();persist()}});
+function penUI(k){const box=$(`.pen[data-pen="${k}"]`);if(!box)return;const v=S.pen[k],cv=k==='f'?$('#fPad'):$('#icPad'),cw=cv.getBoundingClientRect().width||300,base=k==='f'?S.font.w/1000:S.ic.w/100,px=clamp(base*v*cw,2,40);
+ box.querySelector('input').value=v;box.querySelector('output').textContent=v.toFixed(1)+'×';const d=box.querySelector('.pdot');d.style.width=d.style.height=px+'px';box.querySelectorAll('[data-ps]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.ps-v)<.05))}
+document.addEventListener('click',e=>{const b=e.target.closest('.pen [data-ps]');if(!b)return;const k=b.closest('.pen').dataset.pen;S.pen[k]=+b.dataset.ps;penUI(k);persist()});
+document.addEventListener('input',e=>{const box=e.target.closest&&e.target.closest('.pen');if(!box||e.target.type!=='range')return;const k=box.dataset.pen;S.pen[k]=+e.target.value;penUI(k);persist()});
+const go=i=>{const n=CHARSETS[S.font.set].length;gi=(i+n)%n;renderHand()};
+$('#gPrev').onclick=()=>go(gi-1);$('#gNext').onclick=()=>go(gi+1);$('#gUndo').onclick=()=>fpad.undo();$('#gClear').onclick=()=>fpad.clear();
+$('#strip').onclick=e=>{const b=e.target.closest('[data-g]');if(b)go(+b.dataset.g)};
+$('#setSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.font.set=b.dataset.v;gi=0;renderHand();renderHome();persist()}};
+$('#gGhost').onchange=e=>{S.font.ghost=e.target.checked;fpad.draw();persist()};
+$('#fW').oninput=e=>{S.font.w=+e.target.value;penUI('f');$('#fWo').textContent=S.font.w;fpad.draw();renderPreview();renderHome();persist()};
+$('#fSm').oninput=e=>{S.font.sm=+e.target.value;$('#fSmo').textContent=['Off','Low','Medium','High'][S.font.sm];renderPreview();renderHome();persist()};
+$('#fText').oninput=e=>{S.font.text=e.target.value;renderPreview();persist()};
+$('#dlFont').onclick=dlFont;$('#dlFont2').onclick=dlFont;
+
+/* ---------- kit ---------- */
+$('#dlSheetSvg').onclick=()=>dl(slug(S.name)+'-brand-sheet.svg',sheetSVG());
+$('#dlSheetPng').onclick=async()=>{try{await dl(slug(S.name)+'-brand-sheet.png',await svgToPng(sheetSVG(),1200,1680))}catch(e){toast('Could not draw the PNG')}};
+$('#dlPal').onclick=()=>dl(slug(S.name)+'-palette.svg',palSVG());$('#dlPalJson').onclick=()=>dl(slug(S.name)+'-palette.json',palJSON());
+const readme=()=>`${S.name} brand kit\n${'='.repeat((S.name||'').length+10)}\n${S.tag}\n\nCOLOURS\n${S.pal.map((h,i)=>`- ${ROLES[i][0]} (${cname(h)}) ${h.toUpperCase()}: ${ROLES[i][1]}`).join('\n')}\n\nRule of thumb: about 60% Paper or Deep, 30% Primary, 10% Support and Accent.\n\nFOLDERS\n- palette/  colours as SVG swatches, CSS variables and JSON\n- icons/svg/  scalable icons for print and the web\n- icons/png/  512 px icons for documents and social posts\n- icons/app-icons/  1024 px square app icons (stores round the corners for you)\n- font/  your handwriting font. Double-click the .otf to install it.\n- brand-sheet.png / .svg  the one-page summary\n- project.json  load this into Field Kit to keep editing\n`;
+$('#dlAll').onclick=async()=>{if(!window.JSZip){toast('The zip tool is still loading. Try again in a moment.');return}const b=$('#dlAll');b.disabled=true;b.textContent='Packing your kit…';
+ try{const z=new JSZip(),root=slug(S.name)+'-brand-kit/';z.file(root+'README.txt',readme());z.file(root+'palette/palette.svg',palSVG());z.file(root+'palette/palette.css',cssVars());z.file(root+'palette/palette.json',palJSON());
+  await iconZipInto(z,root);z.file(root+'brand-sheet.svg',sheetSVG());z.file(root+'brand-sheet.png',await svgToPng(sheetSVG(),1200,1680));
+  try{z.file(root+'font/'+fontName(),buildFont().toArrayBuffer())}catch(e){toast('Font builder not ready, so the font was left out')}
+  {const src=await sources();for(const[l,k]of POSTERS)z.file(root+`posters/${k}.png`,await canvasBlob(poster(k,1200,src)))}
+  z.file(root+'font/specimen.svg',handSVG('ABCDEFGHIJKLMNOPQRSTUVWXYZ','#222').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="140"'));z.file(root+'project.json',JSON.stringify(S));
+  await dl(slug(S.name)+'-brand-kit.zip',await z.generateAsync({type:'blob'}))}catch(e){toast('Could not pack the kit')}b.disabled=false;b.textContent='Full brand kit (.zip)'};
+
+/* ---------- project ---------- */
+$('#saveProj').onclick=()=>dl(slug(S.name)+'-fieldkit-project.json',JSON.stringify(S));
+$('#loadProj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.v!==1)throw 0;S=merge(j);hist.length=0;refresh();toast('Project loaded')}catch(_){toast("That file isn't a Field Kit project")}};
+$('#reset').onclick=e=>{const b=e.target;if(b.dataset.armed){S=fresh();hist.length=0;for(const k in PH){if(PH[k])URL.revokeObjectURL(PH[k].url);PH[k]=null;slotUI(k)}clearPhoto();sel=0;gi=0;refresh();b.dataset.armed='';b.textContent='Start over';toast('Started fresh')}else{b.dataset.armed='1';b.textContent='Tap again to clear everything';setTimeout(()=>{b.dataset.armed='';b.textContent='Start over'},4000)}};
+
+/* ---------- default photo backdrop ---------- */
+{const bgs=$$('.bgp');let cur_=0;bgs.forEach(i=>i.addEventListener('error',()=>i.remove()));
+ const ready=()=>Promise.all(bgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})})));
+ ready().then(()=>{renderBackdrop();const ok=$$('.bgp').filter(i=>i.naturalWidth);if(firstVisit&&ok.length){try{const fp=palFromPhotos({where:{img:ok[0]},about:ok[1]?{img:ok[1]}:null,make:null});if(fp){S.pal=fp.pal;S.mood=bestMood([],fp.pal);refresh()}}catch(_){}}});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const l=$$('.bgp');if(l.length<2||document.hidden)return;l[cur_].classList.remove('on');cur_=(cur_+1)%l.length;l[cur_].classList.add('on');if(!photoURL)renderBackdrop()},12000)}
+/* ---------- palette backdrop: duotone / tint ---------- */
+const htc=[$('#ht0'),$('#ht1')];let htOn=0,htT=0;
+function backSrc(){if(photoURL)return $('#photo');const l=$$('.bgp');return l.find(i=>i.classList.contains('on'))||l[0]||null}
+function renderBackdrop(){clearTimeout(htT);htT=setTimeout(drawBackdrop,80)}
+function drawBackdrop(){const mode=S.bg.mode,img=backSrc();const off=()=>{document.body.dataset.bg='photo';htc.forEach(c=>c.classList.remove('on'))};
+ if(mode==='photo'||!img||!img.naturalWidth){off();return}
+ const st=$('#stage'),W=st.clientWidth,H=st.clientHeight,dpr=Math.min(devicePixelRatio||1,1.5),c=htc[1-htOn];c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);const x=c.getContext('2d',{willReadFrequently:true});
+ try{cover(x,img,c.width,c.height);if(mode==='tint')treat(x,'tri',S.pal);else{const sh=S.pal[S.bg.sh],hi=S.pal[S.bg.hi];treat(x,'duo',[hi,hi,sh,hi,hi])}}catch(e){off();return}
+ document.body.dataset.bg=mode;htc[htOn].classList.remove('on');c.classList.add('on');htOn=1-htOn}
+new ResizeObserver(renderBackdrop).observe($('#stage'));
+$('#bgMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.bg.mode=b.dataset.v;renderPalette();renderBackdrop();persist()};
+$('#duoRow').onclick=e=>{const b=e.target.closest('[data-sh],[data-hi]');if(b){const k=b.dataset.sh!=null?'sh':'hi';S.bg[k]=+b.dataset[k]}else if(e.target.id==='duoSwap')[S.bg.sh,S.bg.hi]=[S.bg.hi,S.bg.sh];else return;renderPalette();renderBackdrop();persist()};
+refresh();
+}
+</script>
+</body></html>
