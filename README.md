@@ -14,6 +14,7 @@ A minimal, beginner-friendly tool that grows a grounded, nature-led brand identi
 - **Imagery:** your photo redrawn as a duotone or tint in your palette.
 - **Marks and icons:** generated marks plus 22 hand-drawn nature icons; draw your own with an adjustable pen. SVG, PNG and 1024 px app icons.
 - **Handwriting font:** ten starter styles (Marker, Rounded, Brush, Sketch, Double line, Chiselled, Tall, Bouncy, Wide, Italic) with capitals and lower case. Redraw any letter and download a real `.otf` font.
+- **Clean up a drawing:** photograph an icon or handwriting drawn on paper and get a crisp, high-contrast PNG with a transparent background, in black, white or any palette colour.
 - **Kit and export:** a minimal brand guidelines sheet, stylised posters and a full `.zip` brand kit.
 
 Work is saved in your browser. Use **Project → Download project** to back it up or move it to another device.

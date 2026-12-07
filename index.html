@@ -111,7 +111,7 @@ button{cursor:pointer}
   <div class="pal" id="rvPal"></div>
   <div class="vis"><div id="imgBox"><img id="imgRaw" alt=""><canvas class="htc" id="ht0"></canvas><canvas class="htc" id="ht1"></canvas></div><div class="icons" id="rvIc"></div></div>
   <div id="nudgeBox"></div>
-  <div class="links"><button type="button" data-go="mood">Name</button><button type="button" data-go="palette">Palette</button><label>Photo<input type="file" accept="image/*" data-k="where" data-restyle="1" aria-label="Use my own photo"></label><button type="button" data-go="icons">Marks</button><button type="button" data-go="hand">Handwriting</button><button type="button" data-go="kit">Posters</button><button type="button" class="pri" id="kitDl">Download kit</button></div>
+  <div class="links"><button type="button" data-go="mood">Name</button><button type="button" data-go="palette">Palette</button><label>Photo<input type="file" accept="image/*" data-k="where" data-restyle="1" aria-label="Use my own photo"></label><button type="button" data-go="icons">Marks</button><button type="button" data-go="hand">Handwriting</button><button type="button" data-go="kit">Posters</button><button type="button" data-go="clean">Clean a drawing</button><button type="button" class="pri" id="kitDl">Download kit</button></div>
   <div class="again"><button type="button" id="editAns">Edit answers</button><button type="button" id="growAgain">Grow again</button><button type="button" id="newHandBtn">Try another handwriting</button></div>
  </div></section>
  <nav class="dots" id="dots" aria-label="Questions"><button type="button" data-q="0">1</button><button type="button" data-q="1">2</button><button type="button" data-q="2">3</button></nav>
@@ -229,7 +229,7 @@ body.open .drawer{transform:none}body.open .scrim{opacity:1;pointer-events:auto}
   <div class="sec"><div class="detail"><div class="big" id="icBig"></div><div><h3 id="icName">Sun</h3>
     <div class="row" style="margin-top:8px"><button class="btn" id="dlSvg">SVG</button><button class="btn" id="dlPng">PNG 512</button><button class="btn" id="dlApp">App icon 1024</button><button class="btn" id="icDel" hidden>Remove</button></div></div></div>
    <div class="apps" id="apps"></div></div>
-  <div class="sec"><h3>Draw your own icon</h3><p class="hint">Sketch a mark with your finger or mouse. It joins the set and takes the same colours and badge.</p>
+  <div class="sec"><h3>Draw your own icon</h3><p class="hint">Sketch a mark with your finger or mouse. It joins the set and takes the same colours and badge. Drew one on paper? <button type="button" class="skip" data-go="clean">Clean up a photo of it</button></p>
    <div class="padwrap"><canvas class="pad" id="icPad"></canvas><div><div class="pen" data-pen="i"><span class="lab">Pen size</span><div class="seg"><button type="button" data-ps=".5">Fine</button><button type="button" data-ps="1">Regular</button><button type="button" data-ps="1.8">Bold</button></div><div class="pr"><input type="range" min=".3" max="2.5" step=".1" aria-label="Pen size"><span class="pdot"></span><output></output></div></div><div class="row" style="align-content:start"><button class="btn" id="icpUndo">Undo</button><button class="btn" id="icpClear">Clear</button><button class="btn pri" id="icpAdd">Add to set</button></div></div></div></div>
   <div class="sec"><button class="btn pri" id="dlIcons">Download all icons (.zip)</button></div>
  </div>
@@ -254,7 +254,7 @@ body.open .drawer{transform:none}body.open .scrim{opacity:1;pointer-events:auto}
   <div class="sec"><h3>Make a font from your handwriting</h3><p class="hint">Draw each letter between the lines. We've loaded a starter hand so you can see how it works; redraw any letter to make it yours. Lower-case starter letters are included too: choose Everything to redraw them.</p>
    <div class="field"><span class="lab">Letters to draw</span><div class="seg" id="setSeg"><button data-v="caps">Capitals</button><button data-v="plus">Capitals, numbers, marks</button><button data-v="full">Everything</button></div></div>
    <div class="strip" id="strip"></div>
-   <div class="legend"><span>● drawn by you</span><span>○ starter hand</span></div><div class="row" style="margin-top:12px"><button class="btn" type="button" id="handShuffle">Try another starter hand</button><span class="hint" style="margin:0" id="handStyle"></span><span id="prog"></span></div></div>
+   <div class="legend"><span>● drawn by you</span><span>○ starter hand</span></div><div class="row" style="margin-top:12px"><button class="btn" type="button" id="handShuffle">Try another starter hand</button><button class="btn" type="button" data-go="clean">Clean up a photo of handwriting</button><span class="hint" style="margin:0" id="handStyle"></span><span id="prog"></span></div></div>
   <div class="sec"><div class="hpad"><canvas class="fpad" id="fPad"></canvas>
     <div><div class="cur" id="curCh">A</div><p class="hint" style="margin-top:6px">Sit the letter on the solid baseline. Capitals reach the top line; the dashed line marks lower-case height.</p>
      <div class="row"><button class="btn" id="gPrev" aria-label="Previous letter">‹ Prev</button><button class="btn" id="gUndo">Undo</button><button class="btn" id="gClear">Clear</button><button class="btn pri" id="gNext">Next ›</button></div>
@@ -286,6 +286,28 @@ body.open .drawer{transform:none}body.open .scrim{opacity:1;pointer-events:auto}
   <div class="sec"><h3>Download</h3><div class="grid2"><button class="btn pri" id="dlAll">Full brand kit (.zip)</button><button class="btn" id="dlSheetPng">Brand sheet (.png)</button><button class="btn" id="dlSheetSvg">Brand sheet (.svg)</button><button class="btn" id="dlFont2">Font (.otf)</button><button class="btn" id="dlPal">Palette (.svg)</button><button class="btn" id="dlPalJson">Palette (.json)</button></div>
    <p class="hint" style="margin-top:14px">The full kit contains:</p>
    <ul class="list"><li>Palette as SVG, CSS and JSON</li><li>Every icon as SVG and 512 px PNG, plus 1024 px app icons</li><li>Your handwriting font (.otf) and a specimen</li><li>Four stylised posters at 1200 × 1600 px</li><li>The brand sheet, a short how-to guide and your project file</li></ul></div>
+ </div>
+
+<style>
+ .clgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .clgrid figure{margin:0;display:grid;gap:8px;align-content:start}
+ .clgrid img{width:100%;max-height:340px;object-fit:contain;background:#e9e6df;border:1px solid var(--hair)}
+ .checker{background:repeating-conic-gradient(#d6d3cc 0 25%,#f6f4ef 0 50%) 0 0/16px 16px;border:1px solid var(--hair);display:grid;place-items:center;min-height:200px;padding:12px}
+ .checker canvas{max-width:100%;max-height:320px;width:auto;height:auto;display:block}
+ .chip.bw{box-shadow:0 0 0 1px var(--line)}
+ @media(max-width:560px){.clgrid{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="panel" id="p-clean">
+  <div class="sec"><h3>Turn a photo into a clean PNG</h3><p class="hint">Photograph an icon or some handwriting drawn on paper, in good light and as flat as you can. We remove the paper, even out shadows, boost the contrast and give you a PNG with a transparent background.</p>
+   <div class="row"><label class="btn pri file">Choose a photo<input type="file" accept="image/*" id="clIn"></label><span class="hint" style="margin:0" id="clMsg"></span></div></div>
+  <div class="sec" id="clWork" hidden>
+   <div class="clgrid"><figure><figcaption class="lab">Your photo</figcaption><img id="clOrig" alt="Your original photo"></figure><figure><figcaption class="lab">Clean PNG</figcaption><div class="checker"><canvas id="clOut"></canvas></div></figure></div>
+   <div style="margin-top:16px"><div class="rng"><span>Threshold</span><input type="range" id="clTh" min="-40" max="40" step="1" value="0"><output id="clTho">Auto</output></div>
+   <div class="rng"><span>Line weight</span><input type="range" id="clWt" min="-2" max="3" step="1" value="0"><output id="clWto">0</output></div>
+   <div class="rng"><span>Remove specks</span><input type="range" id="clSp" min="0" max="3" step="1" value="1"><output id="clSpo">Low</output></div></div>
+   <div class="field" style="margin-top:12px"><span class="lab">Ink colour</span><div class="chips" id="clCol"></div></div>
+   <label class="chk"><input type="checkbox" id="clInv">My drawing is light on a dark background</label>
+   <div class="row" style="margin-top:8px"><button class="btn pri" type="button" id="clDl">Download PNG</button><button class="btn" type="button" id="clDlAll">All colours (.zip)</button></div></div>
  </div>
 
  <div class="panel" id="p-project">
@@ -558,12 +580,12 @@ function sheetSVG(){const p=S.pal,W=1200,H=1680,ink='#16171a',bg='#f7f6f2',ff='H
 function palSVG(){let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360"><rect width="1000" height="360" fill="#ffffff"/>`;S.pal.forEach((h,i)=>{s+=`<rect x="${i*200}" y="0" width="200" height="260" fill="${h}"/><text x="${i*200+16}" y="296" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#222">${cname(h)} · ${ROLES[i][0]}</text><text x="${i*200+16}" y="324" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#666">${h.toUpperCase()}</text>`});return s+'</svg>'}
 const palJSON=()=>JSON.stringify({brand:S.name,colours:S.pal.map((h,i)=>({role:ROLES[i][0],name:cname(h),hex:h.toUpperCase(),rgb:hex2rgb(h),use:ROLES[i][1]}))},null,2);
 function renderKit(){$('#sheet').innerHTML=sheetSVG().replace(/ width="1200" height="1680"/,'')}
-const R_={mood:renderMood,palette:renderPalette,icons:renderIcons,hand:renderHand,kit:()=>{renderKit();renderPosters()},project:()=>{}};
+const R_={mood:renderMood,palette:renderPalette,icons:renderIcons,hand:renderHand,kit:()=>{renderKit();renderPosters()},project:()=>{},clean:renderClean};
 function refresh(){applyPal();if(!photoURL)scene();renderHome();renderBackdrop();if(cur)R_[cur]();persist()}
 
 /* ---------- drawer ---------- */
-const FLOW=['mood','palette','icons','hand','kit'],TITLES={mood:'Name and mood',palette:'Palette',icons:'Icons',hand:'Handwriting',kit:'Kit & export',project:'Project'};let cur=null,lastFocus=null;
-function open(id){cur=id;lastFocus=lastFocus||document.activeElement;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));const i=FLOW.indexOf(id);$('#dStep').textContent=i<0?'Save and load':`Step ${i+1} of 5`;$('#dTitle').textContent=TITLES[id];
+const FLOW=['mood','palette','icons','hand','kit'],TITLES={mood:'Name and mood',palette:'Palette',icons:'Icons',hand:'Handwriting',kit:'Kit & export',project:'Project',clean:'Clean up a drawing'};let cur=null,lastFocus=null;
+function open(id){cur=id;lastFocus=lastFocus||document.activeElement;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));const i=FLOW.indexOf(id);$('#dStep').textContent=i<0&&id==='clean'?'Tool':i<0?'Save and load':`Step ${i+1} of 5`;$('#dTitle').textContent=TITLES[id];
  $('#dBack').style.visibility=i>0?'visible':'hidden';$('#dNext').textContent=i<0||i===4?'Done':'Next: '+TITLES[FLOW[i+1]];
  document.body.classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#dBody').scrollTop=0;R_[id]();setTimeout(()=>$('#dClose').focus(),50)}
 function close(){document.body.classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');cur=null;lastFocus&&lastFocus.focus&&lastFocus.focus();lastFocus=null}
@@ -757,6 +779,43 @@ $('#dlAll').onclick=async()=>{if(!window.JSZip){toast('The zip tool is still loa
 $('#saveProj').onclick=()=>dl(slug(S.name)+'-fieldkit-project.json',JSON.stringify(S));
 $('#loadProj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.v!==1)throw 0;S=merge(j);hist.length=0;refresh();toast('Project loaded')}catch(_){toast("That file isn't a Field Kit project")}};
 $('#reset').onclick=e=>{const b=e.target;if(b.dataset.armed){S=fresh();hist.length=0;for(const k in PH){if(PH[k])URL.revokeObjectURL(PH[k].url);PH[k]=null;slotUI(k)}clearPhoto();sel=0;gi=0;refresh();b.dataset.armed='';b.textContent='Start over';toast('Started fresh')}else{b.dataset.armed='1';b.textContent='Tap again to clear everything';setTimeout(()=>{b.dataset.armed='';b.textContent='Start over'},4000)}};
+
+/* ---------- clean up a photographed drawing ---------- */
+const CL={img:null,col:'#16171a',alpha:null,w:0,h:0,t:0};
+function renderClean(){const cols=['#16171a','#ffffff',...S.pal];$('#clCol').innerHTML=cols.map(h=>`<button type="button" class="chip${h==='#ffffff'?' bw':''}" style="background:${h}" data-cc="${h}" aria-pressed="${CL.col===h}" aria-label="${h==='#16171a'?'Black':h==='#ffffff'?'White':cname(h)}"></button>`).join('')}
+function clProcess(){const im=CL.img;if(!im)return;const M=1600,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),N=w*h;
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const id=x.getImageData(0,0,w,h),d=id.data;
+ if($('#clInv').checked){for(let i=0;i<d.length;i+=4){d[i]=255-d[i];d[i+1]=255-d[i+1];d[i+2]=255-d[i+2]}x.putImageData(id,0,0)}
+ const g=new Float32Array(N);for(let i=0,p=0;p<N;i+=4,p++)g[p]=d[i]*.3+d[i+1]*.59+d[i+2]*.11;
+ // paper brightness map: small grid, max-filtered so ink doesn't count, then smoothly upscaled
+ const bw=Math.max(6,Math.round(w/28)),bh=Math.max(6,Math.round(h/28)),cw=w/bw,ch=h/bh,cell=new Float32Array(bw*bh);
+ for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let mx=0;const x0=Math.floor(bx*cw),x1=Math.floor((bx+1)*cw),y0=Math.floor(by*ch),y1=Math.floor((by+1)*ch),vals=[];for(let yy=y0;yy<y1;yy+=2)for(let xx=x0;xx<x1;xx+=2)vals.push(g[yy*w+xx]);vals.sort((a,b)=>a-b);mx=vals.length?vals[Math.floor(vals.length*.9)]:255;cell[by*bw+bx]=mx}
+ const cell2=new Float32Array(bw*bh);for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=Math.min(bw-1,Math.max(0,bx+i)),Y=Math.min(bh-1,Math.max(0,by+j));m=Math.max(m,cell[Y*bw+X])}cell2[by*bw+bx]=m}
+ const bgAt=(px,py)=>{const fx=Math.min(bw-1.001,Math.max(0,px/cw-.5)),fy=Math.min(bh-1.001,Math.max(0,py/ch-.5)),ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy,a=cell2[iy*bw+ix],b=cell2[iy*bw+Math.min(bw-1,ix+1)],cc=cell2[Math.min(bh-1,iy+1)*bw+ix],dd=cell2[Math.min(bh-1,iy+1)*bw+Math.min(bw-1,ix+1)];return(a*(1-tx)+b*tx)*(1-ty)+(cc*(1-tx)+dd*tx)*ty};
+ const v=new Float32Array(N),hist=new Uint32Array(256);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const p=y*w+xx,n=Math.min(1,g[p]/Math.max(20,bgAt(xx,y)));v[p]=n;hist[Math.round(n*255)]++}
+ // Otsu threshold
+ let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,th=128;for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,bt=wB*wF*(mB-mF)**2;if(bt>best){best=bt;th=i}}
+ th=Math.min(th,235);const t=(th+ +$('#clTh').value)/255,soft=.05;CL.t=th;
+ let a=new Uint8ClampedArray(N);for(let p=0;p<N;p++){const k=(t+soft/2-v[p])/soft;a[p]=k<=0?0:k>=1?255:k*255}
+ // line weight: grow or shrink by n pixels
+ const wt=+$('#clWt').value;for(let k=0;k<Math.abs(wt);k++){const b=new Uint8ClampedArray(N),grow=wt>0;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){let m=grow?0:255;for(let j=-1;j<=1;j++){const Y=y+j;if(Y<0||Y>=h)continue;for(let i=-1;i<=1;i++){const X=xx+i;if(X<0||X>=w)continue;const q=a[Y*w+X];m=grow?Math.max(m,q):Math.min(m,q)}}b[y*w+xx]=m}a=b}
+ // remove specks: drop small separate blobs
+ const sp=+$('#clSp').value;if(sp){const minA=[0,10,40,140][sp]*N/1e6*4,lab=new Int32Array(N),st=new Int32Array(N);let nid=0;for(let p=0;p<N;p++){if(a[p]<128||lab[p])continue;nid++;let top=0,area=0;st[top++]=p;lab[p]=nid;const pts=[];while(top){const q=st[--top];pts.push(q);area++;const qx=q%w,qy=(q-qx)/w;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=qx+dx,Y=qy+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const r=Y*w+X;if(a[r]>=128&&!lab[r]){lab[r]=nid;st[top++]=r}}}
+   if(area<minA)for(const q of pts){const qx=q%w,qy=(q-qx)/w;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=qx+i,Y=qy+j;if(X>=0&&Y>=0&&X<w&&Y<h)a[Y*w+X]=0}}}}
+ // crop to the drawing
+ let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(a[y*w+xx]>40){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0){CL.alpha=null;$('#clMsg').textContent='No drawing found. Try moving the Threshold slider to the right.';drawClean();return}
+ const pad=Math.round(Math.max(x1-x0,y1-y0)*.04)+2;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);const cw2=x1-x0+1,ch2=y1-y0+1,out=new Uint8ClampedArray(cw2*ch2);
+ for(let y=0;y<ch2;y++)for(let xx=0;xx<cw2;xx++)out[y*cw2+xx]=a[(y+y0)*w+xx+x0];CL.alpha=out;CL.w=cw2;CL.h=ch2;$('#clMsg').textContent=`${cw2} × ${ch2} px, transparent background`;drawClean()}
+function cleanCanvas(col){const c=document.createElement('canvas');c.width=CL.w;c.height=CL.h;const x=c.getContext('2d'),id=x.createImageData(CL.w,CL.h),d=id.data,[r,g,b]=hex2rgb(col);for(let p=0,i=0;p<CL.alpha.length;p++,i+=4){d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=CL.alpha[p]}x.putImageData(id,0,0);return c}
+function drawClean(){const o=$('#clOut');if(!CL.alpha){o.width=o.height=1;return}const c=cleanCanvas(CL.col);o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);$('#clTho').textContent=+$('#clTh').value?(+$('#clTh').value>0?'+':'')+$('#clTh').value:'Auto'}
+let clT=0;const clSoon=()=>{clearTimeout(clT);clT=setTimeout(clProcess,120)};
+$('#clIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{CL.img=im;$('#clOrig').src=u;$('#clWork').hidden=false;$('#clMsg').textContent='Cleaning…';setTimeout(clProcess,30)};im.onerror=()=>{URL.revokeObjectURL(u);toast('That picture could not be read')};im.src=u};
+['#clTh','#clWt','#clSp'].forEach(id=>$(id).addEventListener('input',()=>{$('#clWto').textContent=$('#clWt').value;$('#clSpo').textContent=['Off','Low','Medium','High'][$('#clSp').value];clSoon()}));
+$('#clInv').onchange=clSoon;
+$('#clCol').onclick=e=>{const b=e.target.closest('[data-cc]');if(!b)return;CL.col=b.dataset.cc;renderClean();drawClean()};
+$('#clDl').onclick=async()=>{if(!CL.alpha)return;try{await dl(`${slug(S.name)}-drawing.png`,await canvasBlob(cleanCanvas(CL.col)))}catch(_){toast('Could not make the PNG')}};
+$('#clDlAll').onclick=async()=>{if(!CL.alpha)return;if(!window.JSZip){toast('The zip tool is still loading. Try again in a moment.');return}try{const z=new JSZip(),cols=[['black','#16171a'],['white','#ffffff'],...S.pal.map((h,i)=>[ROLES[i][0].toLowerCase()+'-'+slug(cname(h)),h])];for(const[n,h]of cols)z.file(`${slug(S.name)}-drawing-${n}.png`,await canvasBlob(cleanCanvas(h)));await dl(slug(S.name)+'-drawing.zip',await z.generateAsync({type:'blob'}))}catch(_){toast('Could not pack the PNGs')}};
 
 /* ---------- default photo backdrop ---------- */
 {const bgs=$$('.bgp');let cur_=0;bgs.forEach(i=>i.addEventListener('error',()=>i.remove()));
